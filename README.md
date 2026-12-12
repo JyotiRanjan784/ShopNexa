@@ -1,55 +1,71 @@
-# Django E-Commerce Platform
+# ShopNexa – Django E-Commerce Platform
 
-A full-stack e-commerce web application built with **Python and Django**, with a REST API layer powered by **Django REST Framework (DRF)**. The platform provides product browsing, product search, shopping cart, checkout, order management, authentication, and API documentation through Swagger/OpenAPI.
+ShopNexa is a full-stack e-commerce web application built using **Python, Django, PostgreSQL, and Django REST Framework**. It provides product browsing, shopping cart functionality, secure checkout, payment processing, order management, inventory tracking, user authentication, and REST API integration.
+
+The project is designed to demonstrate practical backend development, database management, API development, authentication, payment integration, and deployment configuration.
 
 ## Features
 
-### E-Commerce Features
+### E-Commerce
+- Product listing and product details
+- Product categories and search
+- Shopping cart and quantity management
+- Stock availability and inventory validation
+- Checkout and order placement
+- User-specific order history
+- Order cancellation and status management
+- Order tracking using tracking tokens
+- Product image management
+- Contact functionality
+- Blog section
+- Django admin panel
 
-* Product listing
-* Product details
-* Product search
-* Shopping cart
-* Checkout
-* Order placement
-* Order management
-* User-specific order access
-* Product image management
-* Blog section
-* Contact functionality
-* Django admin panel
-* Razorpay payment integration
+### Authentication and User Management
+- User registration and login
+- Email OTP verification
+- Password reset functionality
+- Password change
+- User profile management
+- Session-based authentication
 
-### REST API Features
+### Payment and Order Management
+- Razorpay payment integration
+- Payment verification
+- Payment status management
+- Cash on Delivery workflow
+- Order cancellation
+- Refund processing and refund status tracking
+- Inventory deduction and restoration
 
-* RESTful API endpoints
-* User registration API
-* JWT-based authentication
-* Login API
-* JWT access and refresh tokens
-* Token refresh API
-* Product API
-* Product detail API
-* Order API
-* Authenticated order access
-* User-level order isolation
-* API request validation
-* Invalid/negative order amount validation
-* Protected API endpoints
-* OpenAPI schema generation
-* Swagger UI API documentation
+### REST API
+- RESTful API endpoints
+- Product API
+- Order API
+- User registration API
+- JWT authentication using Simple JWT
+- Access and refresh tokens
+- Protected API endpoints
+- User-level order isolation
+- Request validation
+- OpenAPI schema generation
+- Swagger UI documentation
 
 ## Technologies Used
 
-* **Programming Language:** Python
-* **Web Framework:** Django
-* **API Framework:** Django REST Framework
-* **Authentication:** JWT / Simple JWT
-* **API Documentation:** drf-spectacular / OpenAPI / Swagger UI
-* **Frontend:** HTML, CSS, JavaScript
-* **Database:** SQLite
-* **Payment Gateway:** Razorpay
-* **Version Control:** Git & GitHub
+| Category | Technologies |
+|---|---|
+| Programming Language | Python |
+| Backend Framework | Django |
+| REST API | Django REST Framework |
+| Authentication | JWT, Simple JWT |
+| Database | PostgreSQL |
+| Frontend | HTML, CSS, JavaScript, Bootstrap |
+| API Documentation | drf-spectacular, OpenAPI, Swagger UI |
+| Payment Gateway | Razorpay |
+| Static Files | WhiteNoise |
+| Web Server | Gunicorn |
+| Deployment | Render |
+| Version Control | Git and GitHub |
 
 ## Project Structure
 
@@ -58,50 +74,47 @@ Ecomwebsite/
 │
 ├── manage.py
 ├── requirements.txt
-├── .gitignore
+├── build.sh
 ├── README.md
+├── .gitignore
 │
 ├── Ecomwebsite/
-│   ├── __init__.py
 │   ├── settings.py
 │   ├── urls.py
-│   ├── views.py
 │   ├── asgi.py
-│   ├── wsgi.py
-│   │
-│   └── templates/
-│       └── index.html
+│   └── wsgi.py
 │
-├── api/
+├── shop/
 │   ├── migrations/
-│   ├── __init__.py
-│   ├── admin.py
-│   ├── apps.py
+│   ├── templates/
+│   ├── static/
 │   ├── models.py
-│   ├── serializers.py
+│   ├── forms.py
+│   ├── admin.py
 │   ├── tests.py
 │   ├── urls.py
 │   └── views.py
 │
-├── shop/
+├── authentication/
 │   ├── migrations/
-│   ├── static/
 │   ├── templates/
-│   ├── __init__.py
-│   ├── admin.py
-│   ├── apps.py
 │   ├── models.py
+│   ├── forms.py
+│   ├── tests.py
+│   ├── urls.py
+│   └── views.py
+│
+├── api/
+│   ├── migrations/
+│   ├── serializers.py
 │   ├── tests.py
 │   ├── urls.py
 │   └── views.py
 │
 ├── blog/
 │   ├── migrations/
-│   ├── static/
 │   ├── templates/
-│   ├── __init__.py
-│   ├── admin.py
-│   ├── apps.py
+│   ├── static/
 │   ├── models.py
 │   ├── tests.py
 │   ├── urls.py
@@ -112,259 +125,246 @@ Ecomwebsite/
         └── images/
 ```
 
-## Installation & Setup
+## Installation and Local Setup
 
-Follow these steps to run the project locally.
-
-### 1. Clone the Repository
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/JyotiRanjan784/django-ecommerce-platform.git
 ```
 
-### 2. Navigate to the Project Directory
+### 2. Navigate to the project directory
 
 ```bash
 cd django-ecommerce-platform
 ```
 
-### 3. Create a Virtual Environment
+### 3. Create a virtual environment
 
 ```bash
 python -m venv .venv
 ```
 
-### 4. Activate the Virtual Environment
+### 4. Activate the virtual environment
 
-#### Windows PowerShell
+**Windows PowerShell**
 
 ```powershell
 .venv\Scripts\Activate.ps1
 ```
 
-#### Windows Command Prompt
+**Windows Command Prompt**
 
 ```cmd
 .venv\Scripts\activate
 ```
 
-### 5. Install Dependencies
+### 5. Install dependencies
 
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
-### 6. Apply Database Migrations
+### 6. Configure environment variables
+
+Create a `.env` file in the project root.
+
+Configure the following variables with your own values:
+
+```env
+DJANGO_SECRET_KEY=your-secret-key
+DJANGO_DEBUG=True
+DJANGO_ALLOWED_HOSTS=127.0.0.1,localhost
+
+DB_NAME=your_postgresql_database
+DB_USER=your_postgresql_username
+DB_PASSWORD=your_postgresql_password
+DB_HOST=127.0.0.1
+DB_PORT=5432
+
+RAZORPAY_KEY_ID=your_razorpay_key_id
+RAZORPAY_KEY_SECRET=your_razorpay_key_secret
+RAZORPAY_WEBHOOK_SECRET=your_razorpay_webhook_secret
+
+EMAIL_HOST_USER=your_email_address
+EMAIL_HOST_PASSWORD=your_email_app_password
+```
+
+Ensure PostgreSQL is installed and running, and create the database specified by `DB_NAME`.
+
+Never commit your `.env` file or expose your credentials.
+
+### 7. Apply database migrations
 
 ```bash
 python manage.py migrate
 ```
 
-### 7. Run the Development Server
-
-```bash
-python manage.py runserver
-```
-
-### 8. Open the Application
-
-Open:
-
-```text
-http://127.0.0.1:8000/
-```
-
-## REST API
-
-The project provides REST APIs using **Django REST Framework**.
-
-The API layer includes functionality for:
-
-* User registration
-* User authentication
-* JWT token generation
-* JWT token refresh
-* Product retrieval
-* Product details
-* Order creation and retrieval
-* Authenticated API access
-* User-specific order access
-* Request validation
-
-API endpoints are organized under the `api/` application.
-
-### Authentication
-
-The API uses **JWT (JSON Web Token)** authentication.
-
-Authenticated requests require a valid access token.
-
-Example authorization header:
-
-```text
-Authorization: Bearer <access_token>
-```
-
-Access tokens can be refreshed using the refresh-token endpoint.
-
-## API Documentation
-
-The project uses **drf-spectacular** to generate an OpenAPI schema and provide Swagger UI documentation.
-
-Swagger provides an interactive interface for exploring and testing the available API endpoints.
-
-The exact Swagger URL depends on the URL configuration in:
-
-```text
-Ecomwebsite/urls.py
-```
-
-For example:
-
-```text
-http://127.0.0.1:8000/api/docs/
-```
-
-if that route is configured in the project.
-
-## Database
-
-The project uses **SQLite** as the development database.
-
-Django migrations are included for the project applications.
-
-For production deployment, the application can be migrated to PostgreSQL or another production-ready relational database.
-
-## Payment Integration
-
-The application includes **Razorpay** payment integration for online payments.
-
-### Security
-
-Never commit sensitive credentials to GitHub.
-
-Do not store the following directly in source code:
-
-* Razorpay secret keys
-* Django secret keys
-* JWT secrets
-* API keys
-* Database passwords
-* User passwords
-* Other sensitive credentials
-
-Sensitive configuration should be provided through environment variables.
-
-## Applications
-
-### `shop`
-
-The `shop` application handles the main e-commerce functionality, including:
-
-* Products
-* Product details
-* Product search
-* Shopping cart
-* Checkout
-* Order placement
-* Payment processing
-* Order management
-* Contact functionality
-
-### `blog`
-
-The `blog` application handles blog functionality, including:
-
-* Blog posts
-* Blog post details
-* Comments
-* Likes
-* Blog management
-
-### `api`
-
-The `api` application provides the REST API layer, including:
-
-* Serializers
-* API views
-* API URLs
-* Authentication
-* Product APIs
-* Order APIs
-* Request validation
-
-## Admin Panel
-
-Django's built-in admin panel can be used to manage application data such as products, orders, blog posts, and other registered models.
-
-Create an administrator account:
+### 8. Create an administrator account
 
 ```bash
 python manage.py createsuperuser
 ```
 
-Start the development server:
+### 9. Run the development server
 
 ```bash
 python manage.py runserver
 ```
 
-Then open:
+### 10. Open the application
+
+```text
+http://127.0.0.1:8000/
+```
+
+Admin panel:
 
 ```text
 http://127.0.0.1:8000/admin/
 ```
 
-## API Testing
+## Database Configuration
 
-The API can be tested using tools such as:
+ShopNexa uses **PostgreSQL** as its database.
 
-* Swagger UI
-* Postman
-* Browser/API clients
-* PowerShell `Invoke-RestMethod`
+- Local development connects using PostgreSQL environment variables.
+- Production deployment can connect using the `DATABASE_URL` environment variable.
+- Django migrations manage database schema changes.
+- SQLite was used in earlier development and is retained only as a local backup where applicable.
 
-When testing protected endpoints, provide a valid JWT access token in the request headers.
+## REST API
 
-## Screenshots
+The application provides REST API functionality through Django REST Framework.
 
-Screenshots can be added here to demonstrate the application's main features and API documentation.
+API functionality includes:
 
-Recommended screenshots:
+- Product retrieval
+- Product detail retrieval
+- User registration
+- JWT authentication
+- Token refresh
+- Authenticated order access
+- User-specific order isolation
+- API request validation
 
-* Home page
-* Product listing
-* Product details
-* Search results
-* Shopping cart
-* Checkout
-* Payment page
-* Order page
-* Blog page
-* Django admin panel
-* Swagger UI
-* API authentication
-* API product endpoints
-* API order endpoints
+### JWT Authentication
+
+Protected API requests require a valid JWT access token.
+
+Example:
+
+```http
+Authorization: Bearer <access_token>
+```
+
+### API Documentation
+
+ShopNexa uses `drf-spectacular` to generate OpenAPI documentation and provide Swagger UI.
+
+The documentation route is configured in:
+
+```text
+Ecomwebsite/urls.py
+```
+
+For example, if configured:
+
+```text
+http://127.0.0.1:8000/api/docs/
+```
+
+## Payment Integration
+
+The application integrates Razorpay for online payment processing.
+
+Payment-related functionality includes:
+
+- Payment order creation
+- Payment signature verification
+- Payment status management
+- Refund handling
+- Order payment validation
+
+Test payment credentials should be used during development and testing.
+
+## Testing
+
+The project includes automated Django tests for application functionality, APIs, authentication, and order workflows.
+
+Run the complete test suite:
+
+```bash
+python manage.py test
+```
+
+Check the Django configuration:
+
+```bash
+python manage.py check
+```
+
+Check for missing model migrations:
+
+```bash
+python manage.py makemigrations --check --dry-run
+```
+
+## Deployment
+
+ShopNexa is configured for deployment on **Render**.
+
+Deployment configuration includes:
+
+- PostgreSQL database support through `DATABASE_URL`
+- Gunicorn as the application server
+- WhiteNoise for static file serving
+- `build.sh` for dependency installation and static file collection
+- Environment-based production configuration
+- Django database migrations during application startup
+
+### Render Build Command
+
+```bash
+./build.sh
+```
+
+### Render Start Command
+
+```bash
+python manage.py migrate && gunicorn Ecomwebsite.wsgi:application
+```
+
+Production environment variables must be configured in the Render dashboard. Set `DJANGO_DEBUG=False` and configure the production domain in `DJANGO_ALLOWED_HOSTS` and `CSRF_TRUSTED_ORIGINS`.
+
+Uploaded media files require persistent storage or an external storage service in production.
+
+## Security
+
+The application uses environment variables for sensitive configuration.
+
+Never commit:
+- Django secret keys
+- Database passwords
+- Razorpay secret keys
+- Email credentials
+- API keys
+- User credentials
+
+Production deployment should use HTTPS, secure cookies, appropriate allowed hosts, and production security settings.
 
 ## Future Improvements
 
-* Deploy the application to a cloud platform
-* Migrate from SQLite to PostgreSQL for production
-* Use environment variables for all sensitive configuration
-* Improve responsive design
-* Add product reviews and ratings
-* Add wishlist functionality
-* Improve API test coverage
-* Add automated testing and CI/CD
-* Add API pagination and filtering
-* Add production security configuration
-* Improve API error handling
-* Add API rate limiting
+- Automated CI/CD pipeline
+- Product reviews and ratings
+- Wishlist functionality
+- Advanced API filtering and pagination
+- Improved monitoring and logging
+- Persistent cloud media storage
+- Performance optimization
 
 ## Author
 
-**Jyoti Ranjan**
+**Jyoti Ranjan Barik**
 
-GitHub:
-https://github.com/JyotiRanjan784
+GitHub: https://github.com/JyotiRanjan784
