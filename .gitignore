@@ -1,27 +1,35 @@
+
+# Python virtual environments
 .venv/
 venv/
 env/
 
+# Python cache files
 __pycache__/
 *.py[cod]
 
+# Environment variables and secrets
+.env
+.env.*
+
+# Local databases
 db.sqlite3
 db.sqlite3-journal
-
-.env
-
-.idea/
-.vscode/
-
-*.log
-
-staticfiles/
-
-
-# Database backups
 *.sqlite3
 *.sqlite3-journal
 *.sqlite3.backup
 
-# Database exports
+# Database backups and exports
+*.dump
+*.sql
 shopnexa_data*.json
+
+# IDE and editor files
+.idea/
+.vscode/
+
+# Log files
+*.log
+
+# Collected static files
+staticfiles/
