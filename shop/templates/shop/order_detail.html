@@ -1,0 +1,305 @@
+
+{% extends 'shop/basic.html' %}
+
+{% block title %}ShopNexa | Order Details{% endblock %}
+
+{% block body %}
+<div class="container my-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+        <h2>Order Details</h2>
+
+        <a href="{% url 'CustomerDashboard' %}" class="btn btn-outline-secondary">
+            Back to Dashboard
+        </a>
+    </div>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} alert-dismissible fade show">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+
+            <h5>Order Information</h5>
+            <hr>
+
+            <p><strong>Order ID:</strong> #{{ order.order_id }}</p>
+
+            <p>
+                <strong>Tracking Token:</strong>
+                {{ order.tracking_token }}
+            </p>
+
+            <p>
+                <strong>Order Date:</strong>
+                {{ order.created_at|date:"d M Y, h:i A" }}
+            </p>
+
+            <p>
+                <strong>Payment Status:</strong>
+
+                {% if order.paid %}
+                    <span class="badge bg-success">Paid</span>
+                {% elif order.payment_status == 'Failed' %}
+                    <span class="badge bg-danger">Failed</span>
+                {% else %}
+                    <span class="badge bg-warning text-dark">
+                        {{ order.payment_status }}
+                    </span>
+                {% endif %}
+            </p>
+
+            <p>
+                <strong>Order Status:</strong>
+
+                {% if order_status == 'Cancelled' %}
+                    <span class="badge bg-danger">Cancelled</span>
+                {% elif order_status == 'Delivered' %}
+                    <span class="badge bg-success">Delivered</span>
+                {% elif order_status == 'Shipped' %}
+                    <span class="badge bg-info text-dark">Shipped</span>
+                {% elif order_status == 'Processing' %}
+                    <span class="badge bg-primary">Processing</span>
+                {% else %}
+                    <span class="badge bg-secondary">Awaiting Payment</span>
+                {% endif %}
+            </p>
+
+            {% if order.paid and order.is_cancelled %}
+                <p>
+                    <strong>Refund Status:</strong>
+
+                    {% if order.refund_status == 'Processed' %}
+                        <span class="badge bg-success">
+                            {{ order.refund_status }}
+                        </span>
+                    {% elif order.refund_status == 'Failed' %}
+                        <span class="badge bg-danger">
+                            {{ order.refund_status }}
+                        </span>
+                    {% else %}
+                        <span class="badge bg-warning text-dark">
+                            {{ order.refund_status }}
+                        </span>
+                    {% endif %}
+                </p>
+
+                {% if order.razorpay_refund_id %}
+                    <p>
+                        <strong>Refund Reference:</strong>
+                        {{ order.razorpay_refund_id }}
+                    </p>
+                {% endif %}
+
+                {% if order.refund_status == 'Failed' %}
+                    <div class="alert alert-warning">
+                        Your refund could not be confirmed automatically.
+                        Please contact customer support with your order ID.
+                    </div>
+                {% elif order.refund_status == 'Pending' or order.refund_status == 'Initiating' %}
+                    <div class="alert alert-info">
+                        Your refund request has been submitted or is being
+                        processed. It has not yet been confirmed as completed.
+                    </div>
+                {% endif %}
+            {% endif %}
+
+            <p class="mb-0">
+                <strong>Total Amount:</strong>
+                ₹{{ order.amount }}
+            </p>
+
+        </div>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+
+            <h5>Products Ordered</h5>
+            <hr>
+
+            {% if items %}
+                <div class="table-responsive">
+                    <table class="table table-bordered align-middle">
+
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Price</th>
+                                <th>Quantity</th>
+                                <th>Subtotal</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for key, item in items.items %}
+                                <tr>
+                                    <td>{{ item.name }}</td>
+                                    <td>₹{{ item.price }}</td>
+                                    <td>{{ item.qty }}</td>
+                                    <td>
+                                        ₹{% widthratio item.price 1 item.qty %}
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+
+                    </table>
+                </div>
+            {% else %}
+                <p>No product details available.</p>
+            {% endif %}
+
+        </div>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+
+            <h5>Delivery Address</h5>
+            <hr>
+
+            <p><strong>Name:</strong> {{ order.name }}</p>
+            <p><strong>Email:</strong> {{ order.email }}</p>
+            <p><strong>Phone:</strong> {{ order.phone }}</p>
+            <p><strong>Address:</strong> {{ order.address }}</p>
+            <p><strong>City:</strong> {{ order.city }}</p>
+            <p><strong>State:</strong> {{ order.state }}</p>
+            <p class="mb-0"><strong>PIN Code:</strong> {{ order.zip_code }}</p>
+
+        </div>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+
+            <h5>Order Tracking History</h5>
+            <hr>
+
+            {% for update in updates %}
+                <div class="border-start border-3 border-primary ps-3 mb-3">
+                    <p class="mb-1">{{ update.update_desc }}</p>
+
+                    <small class="text-muted">
+                        {{ update.timestamp|date:"d M Y, h:i A" }}
+                    </small>
+                </div>
+            {% empty %}
+                <p>No tracking updates available yet.</p>
+            {% endfor %}
+
+        </div>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+
+            <h5 class="text-danger">Order Cancellation</h5>
+            <hr>
+
+            {% if order.is_cancelled %}
+
+                <div class="alert alert-danger mb-0">
+
+                    <strong>This order has been cancelled.</strong>
+
+                    <p class="mt-2 mb-1">
+                        <strong>Reason:</strong>
+                        {{ order.cancellation_reason }}
+                    </p>
+
+                    {% if order.cancelled_at %}
+                        <p class="mb-1">
+                            <strong>Cancelled on:</strong>
+                            {{ order.cancelled_at|date:"d M Y, h:i A" }}
+                        </p>
+                    {% endif %}
+
+                    {% if order.paid %}
+                        <hr>
+
+                        <p class="mb-1">
+                            <strong>Refund Status:</strong>
+                            {{ order.refund_status }}
+                        </p>
+
+                        {% if order.razorpay_refund_id %}
+                            <p class="mb-0">
+                                <strong>Refund Reference:</strong>
+                                {{ order.razorpay_refund_id }}
+                            </p>
+                        {% endif %}
+                    {% else %}
+                        <p class="mb-0">
+                            No refund is required because this order was not paid.
+                        </p>
+                    {% endif %}
+
+                </div>
+
+            {% elif is_delivered %}
+
+                <div class="alert alert-warning mb-0">
+                    <strong>Cancellation unavailable.</strong>
+                    <p class="mb-0 mt-2">
+                        This order has already been delivered.
+                    </p>
+                </div>
+
+            {% elif can_cancel %}
+
+                <div class="alert alert-info">
+                    You can cancel this order before it is delivered.
+
+                    {% if order.paid %}
+                        A full refund request will be submitted through
+                        Razorpay. The refund may take additional time to process.
+                    {% else %}
+                        This order has not been paid, so no refund is required.
+                    {% endif %}
+                </div>
+
+                <form method="POST"
+                      action="{% url 'CancelOrder' order.order_id %}">
+
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+                        <label for="cancellation_reason" class="form-label">
+                            Reason for cancellation
+                        </label>
+
+                        <textarea
+                            name="cancellation_reason"
+                            id="cancellation_reason"
+                            class="form-control"
+                            rows="3"
+                            maxlength="500"
+                            required
+                            placeholder="Enter your reason..."
+                        ></textarea>
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="btn btn-danger"
+                        onclick="return confirm('Are you sure you want to cancel this order?');"
+                    >
+                        Cancel Order
+                    </button>
+
+                </form>
+
+            {% endif %}
+
+        </div>
+    </div>
+
+</div>
+{% endblock %}

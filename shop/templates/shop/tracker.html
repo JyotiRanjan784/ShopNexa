@@ -1,108 +1,1125 @@
+
 {% extends 'shop/basic.html' %}
-{% block title%} Ecomwebsite Tracker {% endblock %}
+
+{% block title %}ShopNexa | Order Tracker{% endblock %}
+
+{% block css %}
+<style>
+/* PAGE */
+
+.tracker-page {
+    background: #f8fafc;
+    padding: 40px 0 65px;
+    min-height: 75vh;
+}
+
+/* HERO */
+
+.tracker-hero {
+    background: linear-gradient(120deg, #172554, #1e40af, #4338ca);
+    color: white;
+    padding: 45px 35px;
+    border-radius: 20px;
+    margin-bottom: 28px;
+}
+
+.tracker-hero h1 {
+    font-size: 36px;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.tracker-hero p {
+    color: #dbeafe;
+    margin: 0;
+    line-height: 1.7;
+}
+
+/* CARDS */
+
+.tracker-card {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    padding: 28px;
+    box-shadow: 0 8px 25px rgba(15,23,42,0.05);
+    margin-bottom: 24px;
+}
+
+.tracker-card h4 {
+    font-weight: 750;
+    color: #172554;
+    margin-bottom: 15px;
+}
+
+.tracker-section-label {
+    font-weight: 700;
+    color: #334155;
+    margin-bottom: 14px;
+}
+
+/* TRACKING METHOD SELECTOR */
+
+.tracker-card .tracking-method-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 15px;
+    margin: 0 0 25px;
+}
+
+.tracking-method-column {
+    flex: 1 1 250px;
+    min-width: 0;
+}
+
+.tracking-method {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    width: 100%;
+    min-height: 88px;
+    height: auto !important;
+    padding: 16px 18px;
+    margin: 0;
+    border: 1px solid #dbe2ea;
+    border-radius: 13px;
+    background: #ffffff;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition: 0.2s ease;
+}
+
+.tracking-method:hover {
+    border-color: #3b82f6;
+    background: #f8fbff;
+}
+
+.tracking-method:has(input:checked) {
+    border-color: #2563eb;
+    background: #eff6ff;
+    box-shadow: 0 0 0 2px rgba(37,99,235,0.08);
+}
+
+.tracking-method input {
+    flex: 0 0 18px;
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    cursor: pointer;
+}
+
+.tracking-method strong {
+    display: block;
+    color: #172554;
+    margin-bottom: 4px;
+    font-size: 15px;
+}
+
+.tracking-method small {
+    display: block;
+    color: #64748b;
+    line-height: 1.5;
+    font-size: 13px;
+}
+
+/* INPUT FIELDS */
+
+.tracker-card .form-label {
+    font-weight: 600;
+    color: #334155;
+}
+
+.tracker-card .form-control {
+    padding: 13px 15px;
+    border: 1px solid #dbe2ea;
+    border-radius: 10px;
+}
+
+.tracker-card .form-control:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 4px rgba(59,130,246,0.12);
+}
+
+/* BUTTON */
+
+.track-button {
+    background: linear-gradient(110deg, #2563eb, #6d3be8);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 10px;
+    font-weight: 650;
+    transition: 0.2s ease;
+}
+
+.track-button:hover {
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgba(37,99,235,0.22);
+}
+
+.track-button:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* RESULT CARDS */
+
+.tracker-result {
+    display: none;
+}
+
+.tracker-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.summary-item {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 18px;
+}
+
+.summary-item span {
+    display: block;
+    color: #64748b;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.summary-item strong {
+    color: #172554;
+    font-size: 18px;
+    overflow-wrap: anywhere;
+}
+
+/* DELIVERY PROGRESS */
+
+.tracker-status {
+    color: #64748b;
+    margin-bottom: 20px;
+}
+
+.tracker-steps {
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+    margin: 35px 0 15px;
+    padding: 0;
+    list-style: none;
+}
+
+.tracker-steps::before {
+    content: "";
+    position: absolute;
+    top: 20px;
+    left: 8%;
+    right: 8%;
+    height: 4px;
+    background: #e2e8f0;
+    border-radius: 5px;
+    z-index: 0;
+}
+
+.tracker-step {
+    flex: 1;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+.tracker-circle {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    margin: 0 auto 12px;
+    background: #e2e8f0;
+    color: #64748b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 750;
+    border: 3px solid #e2e8f0;
+}
+
+.tracker-step.completed .tracker-circle {
+    background: #16a34a;
+    border-color: #16a34a;
+    color: white;
+}
+
+.tracker-step.active .tracker-circle {
+    background: #2563eb;
+    border-color: #2563eb;
+    color: white;
+}
+
+.tracker-label {
+    font-size: 13px;
+    font-weight: 650;
+    color: #64748b;
+}
+
+.tracker-step.completed .tracker-label,
+.tracker-step.active .tracker-label {
+    color: #172554;
+}
+
+/* HISTORY AND PRODUCTS */
+
+#items .list-group-item,
+#citems .list-group-item {
+    padding: 15px;
+    border-color: #e2e8f0;
+}
+
+#items .badge,
+#citems .badge {
+    padding: 8px 11px;
+    border-radius: 7px;
+    white-space: normal;
+}
+
+#deliveryEstimateRow {
+    border-radius: 12px;
+    padding: 15px 18px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .tracker-hero {
+        padding: 35px 23px;
+    }
+
+    .tracker-hero h1 {
+        font-size: 29px;
+    }
+
+    .tracker-card {
+        padding: 21px;
+    }
+
+    .tracker-summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .tracker-label {
+        font-size: 10px;
+    }
+
+    .tracker-circle {
+        width: 34px;
+        height: 34px;
+        font-size: 12px;
+    }
+
+    .tracker-steps::before {
+        top: 15px;
+    }
+
+}
+
+@media (max-width: 380px) {
+
+    .tracker-label {
+        font-size: 9px;
+    }
+
+    .tracker-circle {
+        width: 30px;
+        height: 30px;
+    }
+
+}
+</style>
+{% endblock %}
+
+
 {% block body %}
 
-<div class="container mt-3">
-    <h2>Ecomwebsite Express Tracker - Enter your Order id and Email address to track your order</h2>
-    <form method="post" id = "trackerForm">
-        {% csrf_token %}
-        <div class="row mb-3">
-            <div class="col-md-6">
-            <label for="inputName" class="form-label">Order Id</label>
-            <input type="text" class="form-control" id="inputName" name="orderId" placeholder="Order ID">
+<div class="tracker-page">
+
+    <div class="container">
+
+        <!-- HERO SECTION -->
+
+        <section class="tracker-hero">
+
+            <h1>Track Your Order.</h1>
+
+            <p>
+                Stay updated on your ShopNexa purchase.
+                Enter your tracking details below to follow your order.
+            </p>
+
+        </section>
+
+
+        <!-- TRACKING FORM -->
+
+        <div class="card tracker-card">
+
+            <h4>Find Your Order</h4>
+
+            <p class="text-muted mb-4">
+                Choose your preferred tracking method.
+            </p>
+
+            <form method="post" id="trackerForm">
+
+                {% csrf_token %}
+
+                <label class="form-label tracker-section-label">
+                    Select Tracking Method
+                </label>
+
+
+                <!-- TRACKING METHOD OPTIONS -->
+
+                <div class="tracking-method-row">
+
+                    <div class="tracking-method-column">
+
+                        <label class="tracking-method">
+
+                            <input
+                                type="radio"
+                                name="tracking_method"
+                                value="token"
+                                class="form-check-input"
+                                checked
+                            >
+
+                            <span>
+                                <strong>Tracking Token</strong>
+                                <small>
+                                    Track using your unique tracking token.
+                                </small>
+                            </span>
+
+                        </label>
+
+                    </div>
+
+
+                    <div class="tracking-method-column">
+
+                        <label class="tracking-method">
+
+                            <input
+                                type="radio"
+                                name="tracking_method"
+                                value="order"
+                                class="form-check-input"
+                            >
+
+                            <span>
+                                <strong>Order ID + Email</strong>
+                                <small>
+                                    Track using your order ID and checkout email.
+                                </small>
+                            </span>
+
+                        </label>
+
+                    </div>
+
+                </div>
+
+
+                <!-- TRACKING TOKEN INPUT -->
+
+                <div id="tokenFields" class="mb-4">
+
+                    <label for="trackingToken" class="form-label">
+                        Order Tracking Token
+                    </label>
+
+                    <input
+                        type="text"
+                        class="form-control"
+                        id="trackingToken"
+                        name="tracking_token"
+                        placeholder="Enter your tracking token"
+                    >
+
+                </div>
+
+
+                <!-- ORDER ID AND EMAIL INPUT -->
+
+                <div id="orderFields" class="mb-4" style="display:none;">
+
+                    <div class="mb-3">
+
+                        <label for="orderIdInput" class="form-label">
+                            Order ID
+                        </label>
+
+                        <input
+                            type="text"
+                            class="form-control"
+                            id="orderIdInput"
+                            name="order_id"
+                            placeholder="Enter your Order ID"
+                            disabled
+                        >
+
+                    </div>
+
+
+                    <div class="mb-3">
+
+                        <label for="emailInput" class="form-label">
+                            Checkout Email
+                        </label>
+
+                        <input
+                            type="email"
+                            class="form-control"
+                            id="emailInput"
+                            name="email"
+                            placeholder="Enter your checkout email"
+                            disabled
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="track-button"
+                    id="trackButton"
+                >
+                    Track My Order &nbsp; →
+                </button>
+
+            </form>
+
+
+            <!-- ERROR / SUCCESS MESSAGE -->
+
+            <div id="message" class="mt-3"></div>
+
         </div>
 
-            <div class="col-md-6">
-                <label for="inputEmail4" class="form-label">Email</label>
-                <input type="email" class="form-control" id="inputEmail4" name="email" placeholder="Email">
+
+        <!-- ORDER SUMMARY -->
+
+        <div
+            id="orderSummary"
+            class="card tracker-card tracker-result"
+        >
+
+            <h4>Order Summary</h4>
+
+            <div class="tracker-summary-grid">
+
+                <div class="summary-item">
+
+                    <span>Order ID</span>
+
+                    <strong id="orderId"></strong>
+
+                </div>
+
+
+                <div class="summary-item">
+
+                    <span>Payment Status</span>
+
+                    <strong id="paymentStatus"></strong>
+
+                </div>
+
+
+                <div class="summary-item">
+
+                    <span>Order Amount</span>
+
+                    <strong id="orderAmount"></strong>
+
+                </div>
+
             </div>
+
+
+            <div
+                id="deliveryEstimateRow"
+                class="alert alert-info mt-4 mb-0"
+                style="display:none;"
+            >
+
+                <strong>Estimated Delivery:</strong>
+
+                <span id="estimatedDelivery"></span>
+
+            </div>
+
         </div>
 
-        <button type="submit" class="btn btn-primary">Track Order</button>
-    </form>
 
-    <h2 class="mt-4">Your Order Status!</h2>
-    <div id="items">
-        <ul class="list-group mt-3">
-            Enter your Order id & Email and Click Track Order to find details about your order!
-        </ul>
+        <!-- ORDER PROGRESS -->
+
+        <div
+            id="progressCard"
+            class="card tracker-card tracker-result"
+        >
+
+            <h4>Order Progress</h4>
+
+            <p class="tracker-status" id="progressMessage"></p>
+
+            <ul
+                class="tracker-steps"
+                id="progressSteps"
+            ></ul>
+
+        </div>
+
+
+        <!-- TRACKING HISTORY -->
+
+        <div class="card tracker-card">
+
+            <h4>Tracking History</h4>
+
+            <p class="text-muted">
+                View the latest updates about your order.
+            </p>
+
+            <ul
+                class="list-group list-group-flush mt-3"
+                id="items"
+            >
+
+                <li class="list-group-item">
+                    Enter your tracking details to view order updates.
+                </li>
+
+            </ul>
+
+        </div>
+
+
+        <!-- ORDERED PRODUCTS -->
+
+        <div class="card tracker-card">
+
+            <h4>Ordered Products</h4>
+
+            <p class="text-muted">
+                Products and quantities included in your order.
+            </p>
+
+            <ul
+                class="list-group list-group-flush mt-3"
+                id="citems"
+            >
+
+                <li class="list-group-item">
+                    Your ordered products will appear here.
+                </li>
+
+            </ul>
+
+        </div>
+
     </div>
 
-     <h2 class="mt-4">Your Order Details!</h2>
-    <div id="citems">
-        <ul class="list-group mt-3">
-            Enter your Order id & Email and Click Track Order to find details about your order!
-        </ul>
-    </div>
-
-{% if thank %}
-<div class="container mt-4">
-    <h2>✅ Order Successful!</h2>
-    <h4>Your Order ID is: {{ order_id }}</h4>
 </div>
-{% endif %}
 
 {% endblock %}
-{% block js %}
-<script>
-    $('#trackerForm').submit(function(event){
-        event.preventDefault();
-        $('#items ul').empty();
-        $('#citems ul').empty();
 
-        var formData = {
-            'orderId': $('input[name=orderId]').val(),
-            'email': $('input[name=email]').val(),
-            'csrfmiddlewaretoken': $('input[name=csrfmiddlewaretoken]').val()
-        };
+
+{% block js %}
+
+<script>
+
+$(document).ready(function () {
+
+    const trackerForm = $('#trackerForm');
+
+    const tokenFields = $('#tokenFields');
+    const orderFields = $('#orderFields');
+
+    const trackingToken = $('#trackingToken');
+    const orderIdInput = $('#orderIdInput');
+    const emailInput = $('#emailInput');
+
+    const trackButton = $('#trackButton');
+
+
+    // TRACKING METHOD SWITCH
+
+    $('input[name="tracking_method"]').on('change', function () {
+
+        const method = $(this).val();
+
+        if (method === 'token') {
+
+            tokenFields.show();
+            orderFields.hide();
+
+            trackingToken.prop('disabled', false);
+            orderIdInput.prop('disabled', true);
+            emailInput.prop('disabled', true);
+
+            trackingToken.prop('required', true);
+            orderIdInput.prop('required', false);
+            emailInput.prop('required', false);
+
+        } else {
+
+            tokenFields.hide();
+            orderFields.show();
+
+            trackingToken.prop('disabled', true);
+            orderIdInput.prop('disabled', false);
+            emailInput.prop('disabled', false);
+
+            trackingToken.prop('required', false);
+            orderIdInput.prop('required', true);
+            emailInput.prop('required', true);
+
+        }
+
+    });
+
+
+    // CLEAR PREVIOUS RESULTS
+
+    function clearResults() {
+
+        $('#orderSummary').hide();
+        $('#progressCard').hide();
+
+        $('#items').html('');
+        $('#citems').html('');
+
+        $('#message').html('');
+
+        $('#deliveryEstimateRow').hide();
+
+    }
+
+
+    // SAFE HTML DISPLAY
+
+    function escapeHTML(value) {
+
+        return $('<div>').text(value == null ? '' : String(value)).html();
+
+    }
+
+
+    // TRACKING PROGRESS
+
+    function renderProgress(data) {
+
+        const stages = [
+            'Order Placed',
+            'Payment Confirmed',
+            'Shipped',
+            'Delivered'
+        ];
+
+        const updates = data.updates || [];
+
+        let currentStage = 0;
+
+        const paymentStatus = String(
+            data.payment_status || ''
+        ).toLowerCase();
+
+        const isPaid = (
+            paymentStatus === 'paid' ||
+            paymentStatus === 'captured' ||
+            paymentStatus === 'completed'
+        );
+
+        if (isPaid) {
+            currentStage = 1;
+        }
+
+        let hasShipped = false;
+        let hasDelivered = false;
+
+        updates.forEach(function (update) {
+
+            const text = String(update.text || '').toLowerCase();
+
+            if (text.includes('delivered')) {
+
+                hasDelivered = true;
+
+            } else if (text.includes('shipped')) {
+
+                hasShipped = true;
+
+            }
+
+        });
+
+        if (hasShipped) {
+            currentStage = 2;
+        }
+
+        if (hasDelivered || data.is_delivered === true) {
+            currentStage = 3;
+        }
+
+
+        let progressHTML = '';
+
+        stages.forEach(function (stage, index) {
+
+            let statusClass = '';
+
+            if (index < currentStage) {
+
+                statusClass = 'completed';
+
+            } else if (index === currentStage) {
+
+                statusClass = 'active';
+
+            }
+
+            const icon = index < currentStage ? '✓' : (index + 1);
+
+            progressHTML += `
+                <li class="tracker-step ${statusClass}">
+
+                    <div class="tracker-circle">
+                        ${icon}
+                    </div>
+
+                    <div class="tracker-label">
+                        ${stage}
+                    </div>
+
+                </li>
+            `;
+
+        });
+
+
+        $('#progressSteps').html(progressHTML);
+
+        let progressText = stages[currentStage];
+
+        if (currentStage === 3) {
+
+            progressText = 'Your order has been successfully delivered!';
+
+        } else if (currentStage === 2) {
+
+            progressText = 'Your order has been shipped and is on its way.';
+
+        } else if (currentStage === 1) {
+
+            progressText = 'Your payment is confirmed and your order is being processed.';
+
+        } else {
+
+            progressText = 'Your order has been placed successfully.';
+
+        }
+
+        $('#progressMessage').text(progressText);
+
+        $('#progressCard').show();
+
+    }
+
+
+    // DISPLAY TRACKING HISTORY
+
+    function renderHistory(updates) {
+
+        let historyHTML = '';
+
+        if (!updates || updates.length === 0) {
+
+            historyHTML = `
+                <li class="list-group-item text-muted">
+                    No tracking updates are available yet.
+                </li>
+            `;
+
+        } else {
+
+            updates.forEach(function (update) {
+
+                historyHTML += `
+                    <li class="list-group-item">
+
+                        <div class="d-flex justify-content-between
+                                    align-items-start flex-wrap gap-2">
+
+                            <strong>
+                                ${escapeHTML(update.text)}
+                            </strong>
+
+                            <span class="badge bg-primary">
+                                ${escapeHTML(update.time)}
+                            </span>
+
+                        </div>
+
+                    </li>
+                `;
+
+            });
+
+        }
+
+        $('#items').html(historyHTML);
+
+    }
+
+
+    // DISPLAY ORDERED PRODUCTS
+
+    function renderProducts(items) {
+
+        let productsHTML = '';
+
+        if (typeof items === 'string') {
+
+            try {
+
+                items = JSON.parse(items);
+
+            } catch (error) {
+
+                items = [];
+
+            }
+
+        }
+
+        if (items && !Array.isArray(items) && typeof items === 'object') {
+
+            items = Object.values(items);
+
+        }
+
+        if (!items || items.length === 0) {
+
+            productsHTML = `
+                <li class="list-group-item text-muted">
+                    Product information is unavailable.
+                </li>
+            `;
+
+        } else {
+
+            items.forEach(function (product) {
+
+                let name = product.name || product.product_name || 'Product';
+
+                let quantity = product.qty || product.quantity || 1;
+
+                productsHTML += `
+                    <li class="list-group-item">
+
+                        <div class="d-flex justify-content-between
+                                    align-items-center gap-2 flex-wrap">
+
+                            <strong>
+                                ${escapeHTML(name)}
+                            </strong>
+
+                            <span class="badge bg-primary">
+                                Quantity: ${escapeHTML(quantity)}
+                            </span>
+
+                        </div>
+
+                    </li>
+                `;
+
+            });
+
+        }
+
+        $('#citems').html(productsHTML);
+
+    }
+
+
+    // DISPLAY ORDER SUMMARY
+
+    function renderSummary(data) {
+
+        $('#orderId').text(data.order_id || 'N/A');
+
+        $('#paymentStatus').text(data.payment_status || 'Pending');
+
+        let amount = data.amount;
+
+        if (amount !== undefined && amount !== null) {
+
+            if (!isNaN(Number(amount))) {
+
+                amount = '₹' + Number(amount).toLocaleString('en-IN', {
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2
+                });
+
+            }
+
+        } else {
+
+            amount = 'Not available';
+
+        }
+
+        $('#orderAmount').text(amount);
+
+
+        if (data.estimated_delivery_date) {
+
+            $('#estimatedDelivery').text(data.estimated_delivery_date);
+
+            $('#deliveryEstimateRow').show();
+
+        } else {
+
+            $('#deliveryEstimateRow').hide();
+
+        }
+
+        $('#orderSummary').show();
+
+    }
+
+
+    // FORM SUBMISSION USING AJAX
+
+    trackerForm.on('submit', function (event) {
+
+        event.preventDefault();
+
+        clearResults();
+
+        const method = $('input[name="tracking_method"]:checked').val();
+
+        if (method === 'token' && !trackingToken.val().trim()) {
+
+            $('#message').html(`
+                <div class="alert alert-warning">
+                    Please enter your tracking token.
+                </div>
+            `);
+
+            return;
+
+        }
+
+        if (method === 'order' &&
+            (!orderIdInput.val().trim() || !emailInput.val().trim())) {
+
+            $('#message').html(`
+                <div class="alert alert-warning">
+                    Please enter both Order ID and checkout email.
+                </div>
+            `);
+
+            return;
+
+        }
+
+
+        const originalText = trackButton.html();
+
+        trackButton.prop('disabled', true);
+
+        trackButton.html('Tracking your order...');
+
 
         $.ajax({
-            type:'POST',
+
             url: '/shop/tracker/',
-            data: formData,
+
+            type: 'POST',
+
+            data: trackerForm.serialize(),
+
             dataType: 'json',
-            encode: true
-        })
-            .done(function(data){
-                console.log(data)
-                let updates = data[0];
-                if (updates.length > 0) {
-                    for (let i = 0; i < updates.length; i++) {
-                        let text = updates[i]['text'];
-                        let rawTime = updates[i]['time'];
-                        let dateObj = new Date(rawTime);
-                        let time = dateObj.toLocaleString('en-IN', {
-                            day: '2-digit',
-                            month: 'short',
-                            year: 'numeric',
-                            hour: '2-digit',
-                            minute: '2-digit'
-                        });
-                        let li = `<li class="list-group-item d-flex justify-content-between">${text}
-                                  <span class="badge bg-primary">${time}</span>
-                                  </li>`;
-                        document.querySelector('#items ul').innerHTML += li;
-                    }
+
+            success: function (data) {
+
+                if (data.success) {
+
+                    $('#message').html(`
+                        <div class="alert alert-success">
+                            Order details found successfully.
+                        </div>
+                    `);
+
+                    renderSummary(data);
+
+                    renderProgress(data);
+
+                    renderHistory(data.updates);
+
+                    renderProducts(data.items);
+
+                } else {
+
+                    $('#message').html(`
+                        <div class="alert alert-danger">
+                            ${escapeHTML(data.message || 'Unable to find this order.')}
+                        </div>
+                    `);
+
                 }
-                else {
-                    let li = `<li class="list-group-item d-flex justify-content-between">Sorry, We are not able to fetch this order id and email.
-                              Make sure to type correct order id and email.
-                              </span>
-                              </li>`;
-                        document.querySelector('#items ul').innerHTML += li;
+
+            },
+
+            error: function (xhr) {
+
+                let errorMessage = 'Something went wrong. Please try again.';
+
+                if (xhr.responseJSON && xhr.responseJSON.message) {
+
+                    errorMessage = xhr.responseJSON.message;
+
                 }
-                let cart = JSON.parse(data[1]);
-                console.log("ORDER CART:", cart);
-                for (let item in cart) {
-                    let name = cart[item].name;
-                    let qty = cart[item].qty;
-                    let li = `<li class="list-group-item d-flex justify-content-between">
-                               ${name}
-                               <span class="badge bg-primary">${qty}</span>
-                               </li>`;
-                    document.querySelector('#citems ul').innerHTML += li;
-                }
-            });
+
+                $('#message').html(`
+                    <div class="alert alert-danger">
+                        ${escapeHTML(errorMessage)}
+                    </div>
+                `);
+
+            },
+
+            complete: function () {
+
+                trackButton.prop('disabled', false);
+
+                trackButton.html(originalText);
+
+            }
+
+        });
+
     });
+
+});
+
 </script>
+
 {% endblock %}

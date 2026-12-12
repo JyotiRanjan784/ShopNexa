@@ -1,65 +1,488 @@
+
 {% extends 'shop/basic.html' %}
 
-{% block title%} {{product.product_name}} - E-com website  {% endblock %}
+{% block title %}{{ product.product_name }} | ShopNexa{% endblock %}
+
 {% block body %}
 
-<div class="container mt-5">
-    <div class="row">
-        <div class="col-md-4">
-            <div class="row">
-                <Img src="/media/{{product.image}}" width="233px" height="385px">
+<style>
+    .product-page {
+        padding-top: 45px;
+        padding-bottom: 60px;
+    }
+
+    .product-card {
+        background: #ffffff;
+        border: 1px solid #e9ecef;
+        border-radius: 18px;
+        padding: 30px;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
+    }
+
+    .product-image-box {
+        background: #f8f9fc;
+        border-radius: 15px;
+        padding: 25px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 400px;
+    }
+
+    .product-image {
+        max-width: 100%;
+        max-height: 400px;
+        object-fit: contain;
+        transition: transform 0.3s ease;
+    }
+
+    .product-image:hover {
+        transform: scale(1.04);
+    }
+
+    .product-category {
+        display: inline-block;
+        background: #eef2ff;
+        color: #4f46e5;
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 15px;
+    }
+
+    .product-title {
+        font-size: 30px;
+        font-weight: 700;
+        color: #212529;
+        line-height: 1.4;
+        margin-bottom: 15px;
+    }
+
+    .product-price {
+        font-size: 28px;
+        font-weight: 700;
+        color: #198754;
+        margin-bottom: 20px;
+    }
+
+    .product-description {
+        color: #6c757d;
+        font-size: 16px;
+        line-height: 1.8;
+        white-space: pre-line;
+    }
+
+    .product-divider {
+        border-top: 1px solid #e9ecef;
+        margin: 25px 0;
+    }
+
+    .product-btn {
+        padding: 12px 24px;
+        border-radius: 10px;
+        font-weight: 600;
+        transition: all 0.2s ease;
+    }
+
+    .product-btn:hover {
+        transform: translateY(-2px);
+    }
+
+    .shopnexa-info {
+        margin-top: 25px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        color: #6c757d;
+        font-size: 14px;
+    }
+
+    @media (max-width: 768px) {
+        .product-page {
+            padding-top: 20px;
+        }
+
+        .product-card {
+            padding: 18px;
+        }
+
+        .product-image-box {
+            min-height: 280px;
+            margin-bottom: 25px;
+        }
+
+        .product-image {
+            max-height: 280px;
+        }
+
+        .product-title {
+            font-size: 24px;
+        }
+
+        .product-price {
+            font-size: 24px;
+        }
+    }
+</style>
+
+<div class="container product-page">
+
+    <div class="product-card">
+
+        <div class="row g-4 align-items-center">
+
+            <!-- PRODUCT IMAGE -->
+            <div class="col-lg-5 col-md-6">
+
+                <div class="product-image-box">
+
+                    <img src="/media/{{ product.image }}"
+                         class="product-image"
+                         alt="{{ product.product_name }}">
+
+                </div>
+
             </div>
-            <div class="mt-3">
-                <button class="btn btn-primary me-2">Buy Now</button>
-                <button class="btn btn-primary">Add to Cart</button>
-            </div>
-        </div>
-        <div class="col-md-4">
-            <h5>{{product.product_name}}</h5>
-            <p><b>Rs. {{product.price}}</b></p>
-            <p>{{product.desc}}</p>
-        </div>
-    </div>
+
+            <div class="col-lg-7 col-md-6">
+
+                <span class="product-category">
+                    {{ product.category }}
+                </span>
+
+                <h1 class="product-title">
+                    {{ product.product_name }}
+                </h1>
+
+                <div class="product-price">
+                    Rs. {{ product.price }}
+                </div>
+
+                <div class="product-divider"></div>
+
+                <h5 class="fw-bold mb-3">
+                    Product Description
+                </h5>
+
+                <p class="product-description">
+                    {{ product.desc }}
+                </p>
+
+                <div class="product-divider"></div>
+
+
+<div class="d-flex flex-wrap gap-3 align-items-center">
+
+    <span id="divpr{{ product.id }}"
+          data-stock="{{ product.stock_quantity }}">
+
+        {% if product.stock_quantity > 0 %}
+
+            <button type="button"
+                    class="btn btn-primary product-btn cart"
+                    id="pr{{ product.id }}"
+                    data-product-name="{{ product.product_name }}"
+                    data-product-price="{{ product.price }}">
+
+                <i class="bi bi-cart-plus"></i>
+                Add to Cart
+
+            </button>
+
+        {% else %}
+
+    <span class="badge bg-danger p-2">
+        Out of Stock
+    </span>
+
+{% endif %}
+
+</span>
+
+{% if product.stock_quantity > 0 %}
+
+    <button type="button"
+            class="btn btn-outline-dark product-btn"
+            onclick="buyNow()">
+        Buy Now
+    </button>
+
+{% else %}
+
+    <button type="button"
+            class="btn btn-secondary product-btn"
+            disabled>
+        Out of Stock
+    </button>
+
+{% endif %}
 </div>
 
 
+                <div class="shopnexa-info">
+
+                    <span>
+                        <i class="bi bi-shield-check text-success"></i>
+                        Secure Shopping
+                    </span>
+
+                    <span>
+                        <i class="bi bi-bag-check text-primary"></i>
+                        ShopNexa Store
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+
+
+{% block js %}
+
 <script>
-  console.log('working');
-  if(localStorage.getItem('cart') == null){
-    var cart = {};
-  }
-  else{
-    cart = JSON.parse(localStorage.getItem('cart'));
-    document.getElementById('cart').innerHTML = Object.keys(cart).length;
-  }
 
-  $('.cart').click(function(){
+// PRODUCT DETAILS
+const productId = "pr{{ product.id }}";
+const wrapperId = "div" + productId;
 
-    console.log('clicked');
-    var idstr = this.id.toString();
-    console.log(idstr);
-    if (cart[idstr] != undefined) {
-      cart[idstr] = cart[idstr] + 1;
-    }
-    else{
-      cart[idstr] = 1;
-    }
-    console.log(cart);
+const productStock = parseInt(
+    document.getElementById(wrapperId).dataset.stock
+);
+
+// INITIALIZE CART
+let cart = {};
+
+try {
+    cart = JSON.parse(localStorage.getItem('cart')) || {};
+} catch (error) {
+    cart = {};
+}
+
+// UPDATE CART COUNT
+function updateCartCount() {
+
+    let total = Object.values(cart).reduce(
+        (sum, item) => sum + item.qty,
+        0
+    );
+
+    document.getElementById('cart').innerText = total;
+}
+
+// SAVE CART
+function saveCart() {
+
     localStorage.setItem('cart', JSON.stringify(cart));
-    document.getElementById('cart').innerHTML = Object.keys(cart).length;
-  });
 
-const popcart = document.getElementById('popcart');
+    updateCartCount();
+    updatePopover();
+}
 
-new bootstrap.Popover(popcart, {
-  placement: 'bottom',
-  trigger: 'hover focus',
-  html: true,
-  offset: [0, 10],
-  content: function () {
-    return "<h6>Cart</h6>";
-  }
+// ADD TO CART
+$(document).on('click', '.cart', function () {
+
+    let id = this.id;
+
+    let name = this.dataset.productName;
+    let price = parseFloat(this.dataset.productPrice);
+
+    let currentQty = cart[id] ? cart[id].qty : 0;
+
+    if (currentQty >= productStock) {
+        alert("Only " + productStock + " units are available.");
+        return;
+    }
+
+    if (cart[id]) {
+        cart[id].qty += 1;
+    } else {
+        cart[id] = {
+            qty: 1,
+            name: name,
+            price: price
+        };
+    }
+
+    saveCart();
+    updateCart();
 });
+
+// SHOW QUANTITY CONTROLS
+function updateCart() {
+
+    let wrapper = document.getElementById(wrapperId);
+
+    if (!cart[productId]) {
+        return;
+    }
+
+    wrapper.innerHTML =
+
+        "<div class='d-flex align-items-center gap-2 cart-quantity'>" +
+
+        "<button type='button' id='minus" + productId +
+        "' class='btn btn-primary btn-sm'>-</button>" +
+
+        "<span id='val" + productId + "'>" +
+        cart[productId].qty + "</span>" +
+
+        "<button type='button' id='plus" + productId +
+        "' class='btn btn-primary btn-sm'>+</button>" +
+
+        "</div>";
+}
+
+// DECREASE QUANTITY
+$(document).on('click', "button[id^='minus']", function () {
+
+    if (!cart[productId]) return;
+
+    if (cart[productId].qty > 1) {
+
+        cart[productId].qty -= 1;
+
+    } else {
+
+        delete cart[productId];
+
+        let wrapper = document.getElementById(wrapperId);
+
+        wrapper.innerHTML =
+            '<button type="button" ' +
+            'class="btn btn-primary product-btn cart" ' +
+            'id="' + productId + '" ' +
+            'data-product-name="{{ product.product_name }}" ' +
+            'data-product-price="{{ product.price }}">' +
+            '<i class="bi bi-cart-plus"></i> Add to Cart</button>';
+    }
+
+    saveCart();
+    updateCart();
+});
+
+// INCREASE QUANTITY
+$(document).on('click', "button[id^='plus']", function () {
+
+    if (!cart[productId]) return;
+
+    if (cart[productId].qty >= productStock) {
+        alert("Only " + productStock + " units are available.");
+        return;
+    }
+
+    cart[productId].qty += 1;
+
+    saveCart();
+    updateCart();
+});
+
+// CART POPOVER
+function updatePopover() {
+
+    let popcart = document.getElementById('popcart');
+
+    if (!popcart) return;
+
+    let popStr = "<h5>Cart</h5><div class='mx-2 my-2'>";
+
+    for (let item in cart) {
+
+        let name = String(cart[item].name)
+            .replace(/[&<>"']/g, char => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;'
+            })[char]);
+
+        popStr +=
+            name + " — Qty: " + cart[item].qty + "<br>";
+    }
+
+    popStr += "</div>";
+
+    if (Object.keys(cart).length > 0) {
+
+        popStr +=
+            "<a href='/shop/checkout/' " +
+            "class='btn btn-primary btn-sm'>Checkout</a>";
+
+    } else {
+
+        popStr += "<p>Your cart is empty.</p>";
+    }
+
+    let old = bootstrap.Popover.getInstance(popcart);
+
+    if (old) {
+        old.dispose();
+    }
+
+    new bootstrap.Popover(popcart, {
+        placement: 'bottom',
+        trigger: 'click',
+        html: true,
+        content: popStr
+    });
+}
+
+// BUY NOW
+function buyNow() {
+
+    if (productStock <= 0) {
+        alert("This product is out of stock.");
+        return;
+    }
+
+    let currentQty = cart[productId]
+        ? cart[productId].qty
+        : 0;
+
+    if (currentQty === 0) {
+
+        cart[productId] = {
+            qty: 1,
+            name: "{{ product.product_name|escapejs }}",
+            price: Number("{{ product.price }}")
+        };
+
+    }
+
+    if (cart[productId].qty > productStock) {
+        alert("Available stock is " + productStock + ".");
+        return;
+    }
+
+    saveCart();
+
+    window.location.href = "/shop/checkout/";
+}
+
+// INITIAL PAGE LOAD
+if (cart[productId]) {
+
+    if (cart[productId].qty > productStock) {
+        cart[productId].qty = productStock;
+    }
+
+    if (cart[productId].qty <= 0 || productStock <= 0) {
+        delete cart[productId];
+    }
+}
+
+saveCart();
+updateCart();
+
 </script>
 
 {% endblock %}

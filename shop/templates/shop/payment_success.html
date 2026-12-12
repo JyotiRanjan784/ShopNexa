@@ -1,17 +1,20 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-    <title>Payment Successful</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ShopNexa | Payment Successful</title>
+
     <style>
         body {
             font-family: Arial, sans-serif;
             text-align: center;
-            padding-top: 100px;
+            padding: 60px 15px;
             background: #f5f5f5;
         }
+
         .success-box {
             background: white;
             width: 500px;
@@ -20,65 +23,144 @@
             padding: 40px;
             border-radius: 12px;
             box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            overflow-wrap: anywhere;
         }
+
         h1 {
             color: green;
         }
-        .order-id {
+
+        .order-id, .tracking-token {
             font-weight: bold;
         }
+
+        .tracking-box {
+            background: #eef6ff;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
         .amount {
             font-size: 22px;
         }
-        a {
+
+        .tracking-token {
+            background: white;
+            padding: 12px;
+            border-radius: 6px;
+            word-break: break-all;
+        }
+
+        .btn {
             display: inline-block;
-            margin-top: 25px;
-            padding: 12px 25px;
+            margin: 10px 5px;
+            padding: 12px 22px;
             background: #3399cc;
             color: white;
             text-decoration: none;
+            border: none;
             border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .btn-copy {
+            background: #198754;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        #copyMessage {
+            color: green;
+            font-size: 14px;
+            margin-top: 10px;
         }
     </style>
 </head>
+
 <body>
 
     <div class="success-box">
-        <h1>Payment Successful! ✅</h1>
-        <p>
-            Your payment has been successfully verified.
-        </p>
+
+        <h1>ShopNexa - Payment Successful! ✅</h1>
+
+        <p>Your payment has been successfully verified by ShopNexa.</p>
+
         <p>
             Order ID:
-            <span class="order-id">
-                {{ order.order_id }}
-            </span>
+            <span class="order-id">{{ order.order_id }}</span>
         </p>
 
         <p class="amount">
-            Amount Paid:
-            ₹{{ order.amount|floatformat:0 }}
+            Amount Paid: ₹{{ order.amount|floatformat:0 }}
         </p>
 
         <p>
-            Payment ID:
-            {{ order.razorpay_payment_id }}
+            Payment ID: {{ order.razorpay_payment_id }}
         </p>
 
-        <a href="{% url 'index' %}">
+        <div class="tracking-box">
+
+            <h3>Your Order Tracking Token</h3>
+
+            <p class="tracking-token" id="trackingToken">
+                {{ order.tracking_token }}
+            </p>
+
+            <button
+                type="button"
+                class="btn btn-copy"
+                id="copyTokenButton"
+                data-token="{{ order.tracking_token }}">
+                Copy Tracking Token
+            </button>
+
+            <p id="copyMessage" aria-live="polite"></p>
+
+            <p>
+                Save this token. You will need it to track your order.
+                Do not share it publicly.
+            </p>
+
+        </div>
+
+        <a href="{% url 'TrackingStatus' %}" class="btn">
+            Track Your Order
+        </a>
+
+        <a href="{% url 'index' %}" class="btn">
             Continue Shopping
         </a>
 
         <script>
-            // Clear cart only after successful payment
             localStorage.removeItem("cart");
 
-            // Refresh cart count if your navbar uses it
             if (typeof updateCart === "function") {
                 updateCart();
             }
+
+            document.getElementById("copyTokenButton")
+                .addEventListener("click", async function() {
+
+                    const token = this.dataset.token;
+                    const message = document.getElementById("copyMessage");
+
+                    try {
+                        await navigator.clipboard.writeText(token);
+
+                        message.textContent = "Tracking token copied successfully!";
+
+                    } catch (error) {
+                        message.textContent =
+                            "Unable to copy automatically. Please copy the token manually.";
+                    }
+                });
         </script>
+
     </div>
+
 </body>
 </html>
-

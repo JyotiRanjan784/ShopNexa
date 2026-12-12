@@ -1,7 +1,11 @@
+
 {% extends 'shop/basic.html' %}
 {% load static %}
-{% block css %}
 
+{% block title %}ShopNexa | Online Shopping{% endblock %}
+
+{% block css %}
+<style>
 .carousel {
     position: relative;
     padding: 0 50px;
@@ -33,286 +37,807 @@
     background-size: 50% 50%;
 }
 
-
-/* ================================
-   PRODUCT CARD
-   ================================ */
-
 .card {
     height: 100%;
     min-height: 430px;
     border-radius: 10px;
     overflow: hidden;
+    border: 1px solid #e5e7eb;
+    transition: transform 0.25s ease,
+                box-shadow 0.25s ease,
+                border-color 0.25s ease;
 }
 
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    border-color: #c7d2fe;
+}
 
-/* Fixed image area */
 .card-img-top {
     width: 100%;
     height: 220px;
-
-    /* Keep complete product visible */
     object-fit: contain;
-
-    /* Space around image */
     padding: 12px;
-
     display: block;
-
-    /* Prevent image from stretching */
     background-color: #ffffff;
+    transition: transform 0.3s ease;
 }
 
+.card:hover .card-img-top {
+    transform: scale(1.04);
+}
 
-/* Product information */
 .card-body {
     min-height: 200px;
-
     display: flex;
     flex-direction: column;
-
     justify-content: space-between;
 }
 
-
-/* Product name */
 .card-body h5 {
     min-height: 48px;
 }
 
-
-/* Product description */
 .card-body p {
     min-height: 60px;
     margin-bottom: 10px;
-
     display: -webkit-box;
     -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
-overflow: hidden;
+    overflow: hidden;
 }
 
-
-/* Buttons stay at bottom */
-.card-body .d-flex
+.card-body .d-flex {
     margin-top: auto;
 }
 
+/* HERO SECTION */
+
+.shop-hero {
+    background: linear-gradient(120deg, #172554, #1e40af, #4338ca);
+    color: white;
+    padding: 65px 50px;
+    border-radius: 18px;
+    margin-top: 25px;
+    margin-bottom: 40px;
+}
+
+.shop-hero h1 {
+    font-size: 44px;
+    font-weight: 800;
+    margin-bottom: 18px;
+}
+
+.shop-hero p {
+    font-size: 18px;
+    color: #e0e7ff;
+    max-width: 600px;
+    line-height: 1.7;
+}
+
+.shop-hero .hero-tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    padding: 8px 16px;
+    border-radius: 25px;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.shop-hero .hero-btn {
+    display: inline-block;
+    background: white;
+    color: #1e40af;
+    padding: 12px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 700;
+    margin-top: 15px;
+    transition: 0.2s ease;
+}
+
+.shop-hero .hero-btn:hover {
+    background: #e0e7ff;
+    transform: translateY(-2px);
+}
+
+/* CATEGORY NAVIGATION */
+
+.category-nav {
+    margin-bottom: 40px;
+}
+
+.category-link {
+    display: block;
+    padding: 18px 12px;
+    text-align: center;
+    text-decoration: none;
+    color: #212529;
+    background: #f8f9fa;
+    border: 1px solid #e5e5e5;
+    border-radius: 12px;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.category-link:hover {
+    background: #e9efff;
+    border-color: #1e40af;
+    color: #1e40af;
+    transform: translateY(-3px);
+}
+
+/* CART QUANTITY CONTROLS */
+
+.cart-quantity {
+    min-width: 115px;
+}
+
+.cart-quantity button {
+    min-width: 32px;
+}
+
+.cart-quantity span {
+    min-width: 22px;
+    font-weight: 700;
+    text-align: center;
+}
+
+/* CART POPOVER ACTIONS */
+
+.cart-popover-action {
+    display: inline-block;
+    text-decoration: none;
+    padding: 7px 12px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    margin-right: 5px;
+    margin-top: 5px;
+}
+
+.cart-checkout {
+    background: #0d6efd;
+    color: #ffffff;
+}
+
+.cart-checkout:hover {
+    background: #0b5ed7;
+    color: #ffffff;
+}
+
+.cart-clear {
+    background: #6c757d;
+    color: #ffffff;
+}
+
+.cart-clear:hover {
+    background: #5c636a;
+    color: #ffffff;
+}
+
+@media (max-width: 768px) {
+    .shop-hero {
+        padding: 40px 25px;
+    }
+
+    .shop-hero h1 {
+        font-size: 32px;
+    }
+
+    .shop-hero p {
+        font-size: 16px;
+    }
+
+    .carousel {
+        padding: 0 25px;
+    }
+}
+</style>
 {% endblock %}
+
+
 {% block body %}
+
+<div class="container">
+
+    <section class="shop-hero">
+
+        <span class="hero-tag">
+            WELCOME TO SHOPNEXA
+        </span>
+
+        <h1>
+            Everything You Need,<br>
+            All in One Place.
+        </h1>
+
+        <p>
+            Discover a wide range of products across multiple
+            categories. Find your favorites and enjoy a simple
+            online shopping experience with ShopNexa.
+        </p>
+
+        <p class="mb-0">
+            Fashion • Electronics • Beauty • Fitness • Lifestyle
+        </p>
+
+        <a href="#demo1" class="hero-btn">
+            Explore Products →
+        </a>
+
+    </section>
+
+</div>
+
+
+<!-- CATEGORY NAVIGATION -->
+
+<div class="container category-nav">
+
+    <h3 class="fw-bold mb-3">
+        Shop by Category
+    </h3>
+
+    <div class="row g-3">
+
+        {% for product, range, nSlides in allProds %}
+
+        <div class="col-6 col-md-4 col-lg-3">
+
+            <a href="#demo{{ forloop.counter }}"
+               class="category-link">
+
+                {{ product.0.category }}
+
+            </a>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+
+<!-- PRODUCT CAROUSELS -->
 
 {% for product, range, nSlides in allProds %}
 
-<div id="demo{{ forloop.counter }}" class="carousel slide my-4" data-bs-ride="carousel">
-  <h4>Flash Sale On {{ product.0.category }} - Recommended Items</h4>
+<div id="demo{{ forloop.counter }}"
+     class="carousel slide my-4"
+     data-bs-ride="carousel">
 
-  <!-- Indicators -->
-  <div class="carousel-indicators">
-    <button type="button" data-bs-target="#demo{{ forloop.counter }}" data-bs-slide-to="0" class="active"></button>
+    <h4 class="fw-bold mb-3">
+        Recommended Products in {{ product.0.category }}
+    </h4>
 
-     {% for slide_index in range %}
+    <div class="carousel-indicators">
 
-    <button type="button" data-bs-target="#demo{{ forloop.parentloop.counter }}" data-bs-slide-to="{{ forloop.counter0 }}"></button>
-    {% endfor %}
-  </div>
+        <button type="button"
+                data-bs-target="#demo{{ forloop.counter }}"
+                data-bs-slide-to="0"
+                class="active">
+        </button>
 
-  <!-- Slides -->
-  <div class="carousel-inner">
-    <div class="carousel-item active">
-      <div class="row g-3">
+        {% for slide_index in range %}
 
-        {% for p in product %}
+        <button type="button"
+                data-bs-target="#demo{{ forloop.parentloop.counter }}"
+                data-bs-slide-to="{{ forloop.counter }}">
+        </button>
 
-        <div class="col-md-3">
-          <div class="card h-100 text-center">
-            <img src="{{ p.image.url }}" class="card-img-top" alt="{{ p.product_name }} - {{ p.category }}">
-            <div class="card-body">
-              <h5 id="namepr{{ p.id }}">{{ p.product_name }}</h5>
-              <p>{{ p.desc }}</p>
-              <h5 class="card-title">Price: <span id="pricepr{{ p.id }}">{{ p.price }}</span> </h5>
-              <div class="d-flex justify-content-center gap-2">
-                <a href="/shop/products/{{ p.id }}">
-                  <button class="btn btn-primary">Quick View</button>
-                </a>
-                <span id="divpr{{ p.id }}">
-                  <button id="pr{{ p.id }}" class="btn btn-primary cart">Add To Cart</button>
-                </span>
-              </div>
-            </div>
-          </div>
-        </div>
-        {% if forloop.counter|divisibleby:4 and forloop.counter > 0 and not forloop.last %}
-      </div>
-    </div>
-    <div class="carousel-item">
-      <div class="row g-3">
-        {% endif %}
         {% endfor %}
-      </div>
+
     </div>
-  </div>
 
-  <!-- Controls -->
-  <button class="carousel-control-prev" type="button" data-bs-target="#demo{{ forloop.counter }}" data-bs-slide="prev">
-    <span class="carousel-control-prev-icon"></span>
-  </button>
 
-  <button class="carousel-control-next" type="button" data-bs-target="#demo{{ forloop.counter }}" data-bs-slide="next">
-    <span class="carousel-control-next-icon"></span>
-  </button>
+    <div class="carousel-inner">
+
+        <div class="carousel-item active">
+
+            <div class="row g-3">
+
+                {% for p in product %}
+
+                <div class="col-md-3">
+
+                    <div class="card h-100 text-center">
+
+                        <img src="{{ p.image.url }}"
+                             class="card-img-top"
+                             alt="{{ p.product_name }} - {{ p.category }}">
+
+                        <div class="card-body">
+
+                            <h5 id="namepr{{ p.id }}">
+                                {{ p.product_name }}
+                            </h5>
+
+                            <p>
+                                {{ p.desc }}
+                            </p>
+
+                            <h5 class="card-title">
+                                Price:
+
+                                <span id="pricepr{{ p.id }}">
+                                    {{ p.price }}
+                                </span>
+                            </h5>
+
+                            <!-- PRODUCT BUTTONS -->
+
+                            <div class="d-flex justify-content-center align-items-center gap-2">
+
+                                <a href="/shop/products/{{ p.id }}"
+                                   class="btn btn-primary">
+
+                                    Quick View
+
+                                </a>
+
+                                <span id="divpr{{ p.id }}"
+                                      data-stock="{{ p.stock_quantity }}">
+
+                                    {% if p.stock_quantity > 0 %}
+
+                                    <button id="pr{{ p.id }}"
+                                            class="btn btn-primary cart">
+
+                                        Add To Cart
+
+                                    </button>
+
+                                    {% else %}
+
+                                    <span class="badge bg-danger">
+                                        Out of Stock
+                                    </span>
+
+                                    {% endif %}
+
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                {% if forloop.counter|divisibleby:4 and forloop.counter > 0 and not forloop.last %}
+
+            </div>
+        </div>
+
+        <div class="carousel-item">
+
+            <div class="row g-3">
+
+                {% endif %}
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <button class="carousel-control-prev"
+            type="button"
+            data-bs-target="#demo{{ forloop.counter }}"
+            data-bs-slide="prev">
+
+        <span class="carousel-control-prev-icon"></span>
+
+    </button>
+
+
+    <button class="carousel-control-next"
+            type="button"
+            data-bs-target="#demo{{ forloop.counter }}"
+            data-bs-slide="next">
+
+        <span class="carousel-control-next-icon"></span>
+
+    </button>
+
 </div>
 
 {% endfor %}
+
 {% endblock %}
 
+
 {% block js %}
+
 <script>
 
- //Find out the cart items from localstorage
+// INITIALIZE CART
 
-  if(localStorage.getItem('cart') == null){
-    var cart = {};
-  }
-  else{
-    cart = JSON.parse(localStorage.getItem('cart'));
+let cart = {};
+
+try {
+    cart = JSON.parse(localStorage.getItem('cart')) || {};
+}
+catch (error) {
+    cart = {};
+}
+
+
+// CART ELEMENTS
+
+const popcart = document.getElementById('popcart');
+
+
+// UPDATE CART COUNT
+
+function updateCartCount() {
+
     document.getElementById('cart').innerHTML =
-           Object.values(cart).reduce((sum, item) => sum + item.qty, 0);
-      updateCart(cart);
-  }
+        Object.values(cart).reduce(
+            (sum, item) => sum + item.qty, 0
+        );
 
-  //If the add to cart button is  clicked, add/increment the item
+}
+
+
+// ESCAPE PRODUCT NAME FOR POPOVER
+
+function escapeHTML(value) {
+
+    return String(value).replace(/[&<>"']/g, function (char) {
+
+        return {
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            '"': '&quot;',
+            "'": '&#39;'
+        }[char];
+
+    });
+
+}
+
+
+// CART POPOVER
+
+function updatePopover(cartData) {
+
+    let popStr = "<h5>Cart</h5><div class='mx-2 my-2'>";
+
+    let i = 1;
+
+    for (let item in cartData) {
+
+        let el = document.getElementById('name' + item);
+
+        let name = el ? el.innerText : cartData[item].name;
+
+        popStr +=
+            "<b>" + i + "</b>. " +
+            escapeHTML(name) +
+            " Qty: " + cartData[item].qty +
+            "<br>";
+
+        i++;
+
+    }
+
+    popStr += "</div>";
+
+    if (Object.keys(cartData).length > 0) {
+
+        // CHECKOUT LINK
+
+        popStr +=
+            "<a href='/shop/checkout' " +
+            "class='cart-popover-action cart-checkout'>" +
+            "Checkout</a>";
+
+        // CLEAR CART LINK
+
+        popStr +=
+            "<a href='#' id='clearCart' " +
+            "class='cart-popover-action cart-clear'>" +
+            "Clear Cart</a>";
+
+    }
+    else {
+
+        popStr += "<p>Your cart is empty.</p>";
+
+    }
+
+    // RECREATE POPOVER
+
+    let old = bootstrap.Popover.getInstance(popcart);
+
+    if (old) {
+        old.dispose();
+    }
+
+    new bootstrap.Popover(popcart, {
+
+        html: true,
+        placement: 'bottom',
+        trigger: 'click',
+        offset: [0, 10],
+        content: popStr
+
+    });
+
+}
+
+
+// ADD TO CART
 
 $(document).on('click', '.cart', function () {
 
-    var idstr = this.id.toString();
-    console.log("Clicked:", idstr);
+    let idstr = this.id.toString();
 
-    if (cart[idstr] != undefined) {
+    let wrapper = document.getElementById('div' + idstr);
+
+    if (!wrapper) return;
+
+    let stock = parseInt(wrapper.dataset.stock);
+
+    if (!Number.isInteger(stock) || stock <= 0) {
+
+        alert("This product is out of stock.");
+
+        return;
+
+    }
+
+    let currentQty = cart[idstr] ? cart[idstr].qty : 0;
+
+    if (currentQty + 1 > stock) {
+
+        alert("Only " + stock + " units are available.");
+
+        return;
+
+    }
+
+    if (cart[idstr] !== undefined) {
+
         cart[idstr].qty += 1;
-    } else {
+
+    }
+    else {
+
         let name = document.getElementById('name' + idstr).innerText;
-        let price = parseInt(document.getElementById('price' + idstr).innerText);
+
+        let price = parseFloat(
+            document.getElementById('price' + idstr).innerText
+        );
 
         cart[idstr] = {
             qty: 1,
             name: name,
-            price:price,
+            price: price
         };
+
     }
 
     localStorage.setItem('cart', JSON.stringify(cart));
 
-    document.getElementById('cart').innerHTML =
-        Object.values(cart).reduce((sum, item) => sum + item.qty, 0);
+    updateCartCount();
 
     updateCart(cart);
+
     updatePopover(cart);
+
 });
 
-  document.getElementById('cart').innerHTML =
-    Object.values(cart).reduce((sum, item) => sum + item.qty, 0);
 
-  updateCart(cart);
-  updatePopover(cart);
+// CLEAR CART
 
- //Add Popover to cart
+function clearCart() {
 
-const popcart = document.getElementById('popcart');
- new bootstrap.Popover(popcart, {
-   placement: 'bottom',
-   trigger: 'click',
-   html: true,
-   offset: [0, 10],
-   content: function () {
-     return "<h6>Cart</h6>";
-   }
- });
+    for (let item in cart) {
 
-function updatePopover(cart) {
-  let popcart = document.getElementById('popcart');
+        let wrapper = document.getElementById('div' + item);
 
-  let popStr = "<h5>Cart</h5><div class='mx-2 my-2'>";
-  let i = 1;
+        if (!wrapper) continue;
 
-  for (let item in cart) {
-    let el = document.getElementById('name' + item);
-    let name = el ? el.innerText : "Item";
-    popStr += "<b>" + i + "</b>. " + name + " Qty: " + cart[item].qty + "<br>";
-    i++;
-  }
-  popStr += "</div> <a href='/shop/checkout'><button class='btn btn-primary' id='checkout'>Checkout</button></a>" +
-          " <button class='btn btn-primary' onclick='clearCart()' id='clearCart'>Clear Cart</button>";
-  let old = bootstrap.Popover.getInstance(popcart);
-  if (old) old.dispose();
+        let stock = parseInt(wrapper.dataset.stock);
 
-  // create new popover with updated content
-  new bootstrap.Popover(popcart, {
-  html: true,
-  sanitize: false,
-  placement: 'bottom',
-  trigger: 'click',
-  content: popStr
-  });
+        if (stock > 0) {
+
+           let productName = document.getElementById(
+    'name' + item
+).innerText;
+
+let productPrice = document.getElementById(
+    'price' + item
+).innerText;
+
+wrapper.innerHTML =
+    '<button id="' + item +
+    '" class="btn btn-primary cart" ' +
+    'data-product-name="' + escapeHTML(productName) + '" ' +
+    'data-product-price="' + productPrice.trim() + '">' +
+    'Add To Cart</button>';
+
+        }
+
+    }
+
+    cart = {};
+
+    localStorage.removeItem('cart');
+
+    updateCartCount();
+
+    updatePopover(cart);
+
 }
-updatePopover(cart);
 
 
-//Clear The Cart
+// CLEAR CART CLICK HANDLER
 
- function clearCart(){
-   cart = JSON.parse(localStorage.getItem('cart'));
-   for(var item in cart){
-     document.getElementById('div' + item).innerHTML = '<button id="'+ item +'" class="btn btn-primary cart">Add To Cart</button>'
-   }
-   localStorage.clear();
-   cart = {};
-   updateCart(cart);
-}
-function updateCart(cart){
-  console.log(cart);
-  for (var item in cart){
-    document.getElementById('div' + item).innerHTML =
-            "<div class='d-flex justify-content-center align-items-center gap-2 mt-2'>" +
-            "<button id='minus" + item + "' class='btn btn-primary btn-sm'>-</button>" +
-            "<span id='val" + item + "'>" + cart[item].qty + "</span>" +
-            "<button id='plus" + item + "' class='btn btn-primary btn-sm'>+</button>" +
+$(document).on('click', '#clearCart', function (event) {
+
+    event.preventDefault();
+
+    clearCart();
+
+});
+
+
+// UPDATE CART QUANTITY CONTROLS
+
+function updateCart(cartData) {
+
+    for (let item in cartData) {
+
+        let wrapper = document.getElementById('div' + item);
+
+        if (!wrapper) continue;
+
+        let stock = parseInt(wrapper.dataset.stock);
+
+        if (!Number.isInteger(stock) || stock <= 0) {
+
+            delete cartData[item];
+
+            continue;
+
+        }
+
+        if (cartData[item].qty > stock) {
+
+            cartData[item].qty = stock;
+
+        }
+
+        wrapper.innerHTML =
+
+            "<div class='d-flex justify-content-center " +
+            "align-items-center gap-2 mt-2 cart-quantity'>" +
+
+            "<button id='minus" + item +
+            "' class='btn btn-primary btn-sm'>" +
+            "-</button>" +
+
+            "<span id='val" + item + "'>" +
+            cartData[item].qty + "</span>" +
+
+            "<button id='plus" + item +
+            "' class='btn btn-primary btn-sm'>" +
+            "+</button>" +
+
             "</div>";
-  }
+
+    }
+
+    localStorage.setItem('cart', JSON.stringify(cartData));
+
+    updateCartCount();
+
 }
 
-//If plus or minus button is clicked, changed the cart as well as the display value
+
+// DECREASE QUANTITY
 
 $(document).on('click', "button[id^='minus']", function () {
-  let a = this.id.replace('minuspr', '');
-  let key = 'pr' + a;
 
-  if (cart[key].qty > 1) {
-    cart[key].qty -= 1;
-  } else {
-    delete cart[key];
-    document.getElementById('divpr' + a).innerHTML =
-      `<button id="pr${a}" class="btn btn-primary cart">Add To Cart</button>`;
-  }
+    let key = this.id.replace('minus', '');
 
-  localStorage.setItem('cart', JSON.stringify(cart));
-  document.getElementById('cart').innerHTML =
-    Object.values(cart).reduce((sum, item) => sum + item.qty, 0);
+    if (!cart[key]) return;
 
-  updateCart(cart);
-  updatePopover(cart);
+    if (cart[key].qty > 1) {
+
+        cart[key].qty -= 1;
+
+    }
+    else {
+
+        delete cart[key];
+
+        let wrapper = document.getElementById('div' + key);
+
+        if (wrapper) {
+
+            let stock = parseInt(wrapper.dataset.stock);
+
+            if (stock > 0) {
+
+                wrapper.innerHTML =
+                    '<button id="' + key +
+                    '" class="btn btn-primary cart">' +
+                    'Add To Cart</button>';
+
+            }
+
+        }
+
+    }
+
+    localStorage.setItem('cart', JSON.stringify(cart));
+
+    updateCartCount();
+
+    updateCart(cart);
+
+    updatePopover(cart);
+
 });
 
 
- $(document).on('click', "button[id^='plus']", function () {
-   let a = this.id.replace('pluspr', '');    // gets 4 from pluspr4
-   let key = 'pr' + a;
-   cart[key].qty += 1;
-   localStorage.setItem('cart', JSON.stringify(cart));
-   document.getElementById('cart').innerHTML =
-           Object.values(cart).reduce((sum, item) => sum + item.qty, 0);
-   document.getElementById('valpr' + a).innerHTML = cart[key].qty;
+// INCREASE QUANTITY
+
+$(document).on('click', "button[id^='plus']", function () {
+
+    let key = this.id.replace('plus', '');
+
+    if (!cart[key]) return;
+
+    let wrapper = document.getElementById('div' + key);
+
+    if (!wrapper) return;
+
+    let stock = parseInt(wrapper.dataset.stock);
+
+    if (cart[key].qty >= stock) {
+
+        alert("Only " + stock + " units are available.");
+
+        return;
+
+    }
+
+    cart[key].qty += 1;
+
+    localStorage.setItem('cart', JSON.stringify(cart));
+
+    updateCartCount();
+
+    updateCart(cart);
+
     updatePopover(cart);
- });
+
+});
+
+
+// INITIAL PAGE LOAD
+
+updateCart(cart);
+
+updateCartCount();
+
+updatePopover(cart);
+
 </script>
 
 {% endblock %}

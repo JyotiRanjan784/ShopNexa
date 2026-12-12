@@ -1,42 +1,317 @@
+
 {% extends 'shop/basic.html' %}
 
-{% block title%} Contact Us - Ecomwebsite  {% endblock %}
+{% block title %}Contact Us | ShopNexa{% endblock %}
+
+{% block css %}
+<style>
+.contact-page {
+    background: #f8fafc;
+    padding: 45px 0 65px;
+}
+
+.contact-hero {
+    background: linear-gradient(120deg, #172554, #1e40af, #4338ca);
+    color: white;
+    padding: 55px 35px;
+    border-radius: 20px;
+    margin-bottom: 35px;
+    position: relative;
+    overflow: hidden;
+}
+
+.contact-hero h1 {
+    font-size: 38px;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.contact-hero p {
+    color: #dbeafe;
+    max-width: 650px;
+    margin-bottom: 0;
+    line-height: 1.7;
+}
+
+.contact-layout {
+    display: grid;
+    grid-template-columns: 0.85fr 1.5fr;
+    gap: 25px;
+}
+
+.contact-info,
+.contact-form-card {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    padding: 30px;
+    box-shadow: 0 8px 25px rgba(15, 23, 42, 0.05);
+}
+
+.contact-info {
+    background: #172554;
+    color: white;
+}
+
+.contact-info h3,
+.contact-form-card h3 {
+    font-weight: 750;
+    margin-bottom: 12px;
+}
+
+.contact-info > p {
+    color: #cbd5e1;
+    line-height: 1.7;
+    margin-bottom: 28px;
+}
+
+.contact-detail {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 24px;
+}
+
+.contact-icon {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255,255,255,0.13);
+    font-size: 20px;
+}
+
+.contact-detail strong {
+    display: block;
+    margin-bottom: 4px;
+}
+
+.contact-detail span {
+    color: #cbd5e1;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.contact-form-card p {
+    color: #64748b;
+    margin-bottom: 25px;
+}
+
+.contact-form-card .form-label {
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 8px;
+}
+
+.contact-form-card .form-control {
+    border: 1px solid #dbe2ea;
+    border-radius: 10px;
+    padding: 12px 14px;
+    transition: 0.2s ease;
+}
+
+.contact-form-card .form-control:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 4px rgba(59,130,246,0.12);
+}
+
+.contact-form-card textarea {
+    min-height: 145px;
+    resize: vertical;
+}
+
+.contact-submit {
+    background: linear-gradient(110deg, #2563eb, #6d3be8);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 25px;
+    font-weight: 650;
+    transition: 0.2s ease;
+}
+
+.contact-submit:hover {
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgba(37,99,235,0.25);
+}
+
+.contact-note {
+    font-size: 13px;
+    color: #64748b;
+    margin-top: 15px;
+}
+
+@media (max-width: 768px) {
+    .contact-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-hero {
+        padding: 38px 24px;
+    }
+
+    .contact-hero h1 {
+        font-size: 30px;
+    }
+
+    .contact-info,
+    .contact-form-card {
+        padding: 23px;
+    }
+}
+</style>
+{% endblock %}
+
 
 {% block body %}
-<div class="container mt-4">
-    <h3>Contact Us</h3>
-    <form method="post" action="{% url 'ContactUs' %}">
-    {% csrf_token %}
 
-    <div class="mb-3">
-        <label class="form-label">Name</label>
-        <input type="text" class="form-control" name="name">
+<div class="contact-page">
+
+    <div class="container">
+
+        <section class="contact-hero">
+            <h1>We're Here to Help.</h1>
+            <p>
+                Have a question about an order, a product, or your shopping
+                experience? Send us a message. The ShopNexa team is here to help.
+            </p>
+        </section>
+
+        <div class="contact-layout">
+
+            <!-- CONTACT INFORMATION -->
+
+            <div class="contact-info">
+
+                <h3>Get in Touch</h3>
+
+                <p>
+                    We'd love to hear from you. Fill out the form and
+                    we'll get back to you as soon as possible.
+                </p>
+
+                <div class="contact-detail">
+                    <div class="contact-icon">✉</div>
+                    <div>
+                        <strong>Customer Support</strong>
+                        <span>Send us your questions using the contact form.</span>
+                    </div>
+                </div>
+
+                <div class="contact-detail">
+                    <div class="contact-icon">🛍</div>
+                    <div>
+                        <strong>Order Assistance</strong>
+                        <span>Need help with an order? Include your order details in your message.</span>
+                    </div>
+                </div>
+
+                <div class="contact-detail">
+                    <div class="contact-icon">💬</div>
+                    <div>
+                        <strong>Feedback</strong>
+                        <span>Your suggestions help us improve ShopNexa.</span>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- CONTACT FORM -->
+
+            <div class="contact-form-card">
+
+                <h3>Send Us a Message</h3>
+
+                <p>Complete the form below and submit your enquiry.</p>
+
+                {% if errors %}
+                <div class="alert alert-danger rounded-3">
+                    {% for error in errors %}
+                        <p class="mb-1">{{ error }}</p>
+                    {% endfor %}
+                </div>
+                {% endif %}
+
+                <form method="post" action="{% url 'ContactUs' %}">
+
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+                        <label class="form-label" for="contactName">Full Name</label>
+                        <input
+                            type="text"
+                            class="form-control"
+                            id="contactName"
+                            name="name"
+                            placeholder="Enter your full name"
+                            required
+                        >
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label" for="contactEmail">Email Address</label>
+                        <input
+                            type="email"
+                            class="form-control"
+                            id="contactEmail"
+                            name="email"
+                            placeholder="Enter your email address"
+                        >
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label" for="contactPhone">Phone Number</label>
+                        <input
+                            type="text"
+                            class="form-control"
+                            id="contactPhone"
+                            name="phone"
+                            placeholder="Enter your phone number"
+                        >
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label" for="contactMessage">Your Message</label>
+                        <textarea
+                            class="form-control"
+                            id="contactMessage"
+                            name="desc"
+                            placeholder="How can we help you?"
+                            required
+                        ></textarea>
+                    </div>
+
+                    <button type="submit" class="contact-submit">
+                        Send Message &nbsp; →
+                    </button>
+
+                    <div class="contact-note">
+                        Your information will be used to respond to your enquiry.
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
     </div>
 
-    <div class="mb-3">
-        <label class="form-label">Email</label>
-        <input type="email" class="form-control" name="email">
-    </div>
-
-    <div class="mb-3">
-        <label class="form-label">Phone</label>
-        <input type="text" class="form-control" name="phone">
-    </div>
-
-    <div class="mb-3">
-        <label class="form-label">Message</label>
-        <textarea class="form-control" name="desc"></textarea>
-    </div>
-
-    <button type="submit" class="btn btn-primary">Submit</button>
-</form>
 </div>
+
 {% endblock %}
+
+
 {% block js %}
 <script>
 {% if thank %}
-alert('Thanks for reaching out to us. We will get back to you soon!');
-document.location = "/shop/contact";
+    alert('Thanks for reaching out to us. We will get back to you soon!');
+    window.location.href = "{% url 'ContactUs' %}";
 {% endif %}
 </script>
 {% endblock %}
