@@ -1,78 +1,511 @@
-<!DOCTYPE html>
-<html lang="en">
 
-<head>
-    <meta charset="UTF-8">
+{% extends 'shop/basic.html' %}
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+{% block title %}ShopNexa | Secure Payment{% endblock %}
 
-    <title>Payment</title>
+{% block css %}
+<style>
+.payment-container {
+    min-height: 65vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 35px 15px;
+}
 
-    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
-</head>
+.payment-card {
+    width: 100%;
+    max-width: 520px;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    padding: 35px;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.07);
+}
 
-<body>
+.payment-title {
+    font-size: 26px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 8px;
+    color: #172033;
+}
 
-    <h2>Pay Now</h2>
+.payment-subtitle {
+    text-align: center;
+    color: #6b7280;
+    margin-bottom: 28px;
+}
 
-    <p>
-        Amount:
-        ₹{{ amount_rupees|floatformat:0 }}
-    </p>
+.order-details {
+    background: #f8fafc;
+    border-radius: 10px;
+    padding: 18px;
+    margin-bottom: 24px;
+}
 
-    <button id="pay-btn">
-        Pay Now
-    </button>
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+    color: #4b5563;
+}
+
+.detail-row:last-child {
+    margin-bottom: 0;
+}
+
+.detail-value {
+    font-weight: 600;
+    color: #111827;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.payment-amount {
+    font-size: 25px;
+    font-weight: 700;
+    color: #198754;
+}
+
+.pay-button {
+    width: 100%;
+    border: none;
+    border-radius: 9px;
+    padding: 14px;
+    background: #0d6efd;
+    color: white;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.pay-button:hover {
+    background: #0b5ed7;
+}
+
+.pay-button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.payment-message {
+    display: none;
+    margin-top: 18px;
+    padding: 12px;
+    border-radius: 8px;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.payment-message.visible {
+    display: block;
+}
+
+.payment-message.error {
+    color: #842029;
+    background: #f8d7da;
+}
+
+.payment-message.info {
+    color: #084298;
+    background: #cfe2ff;
+}
+
+.secure-note {
+    text-align: center;
+    margin-top: 18px;
+    color: #6b7280;
+    font-size: 13px;
+}
+
+@media (max-width: 576px) {
+    .payment-card {
+        padding: 24px 18px;
+    }
+
+    .payment-title {
+        font-size: 23px;
+    }
+}
+</style>
+{% endblock %}
 
 
-    <script>
+{% block body %}
 
-        document.getElementById("pay-btn").onclick = function () {
+<div class="container payment-container">
+    <div class="payment-card">
 
-            console.log("PAY BUTTON CLICKED");
+        <h2 class="payment-title">
+            Complete Your Payment
+        </h2>
 
-            var options = {
+        <p class="payment-subtitle">
+            Secure checkout powered by Razorpay
+        </p>
 
-                "key": "{{ key }}",
+        <div class="order-details">
 
-                "amount": "{{ amount }}",
+            <div class="detail-row">
+                <span>Order Reference</span>
+                <span class="detail-value">{{ order_id }}</span>
+            </div>
 
-                "currency": "INR",
+            <div class="detail-row">
+                <span>Customer</span>
+                <span class="detail-value">{{ name }}</span>
+            </div>
 
-                "name": "My Ecom Store",
+            <div class="detail-row">
+                <span>Amount to Pay</span>
+                <span class="detail-value payment-amount">
+                    ₹{{ amount_rupees }}
+                </span>
+            </div>
 
-                "description": "Ecommerce Order",
+        </div>
 
-                "order_id": "{{ order_id }}",
+        <button
+            type="button"
+            id="pay-button"
+            class="pay-button">
+            Pay ₹{{ amount_rupees }} Now
+        </button>
 
-                "prefill": {
-                    "name": "{{ name }}",
-                    "email": "{{ email }}",
-                    "contact": "{{ phone }}"
-                },
+        <div
+            id="payment-message"
+            class="payment-message"
+            role="status"
+            aria-live="polite">
+        </div>
 
-                "theme": {
-                    "color": "#3399cc"
-                },
+        <p class="secure-note">
+            🔒 Your payment is processed securely by Razorpay.
+        </p>
 
-                "callback_url":
-                    window.location.origin +
-                    "{% url 'payment_success' %}"
-            };
+    </div>
+</div>
 
 
-            console.log("RAZORPAY OPTIONS:", options);
+<!-- Successful payment form -->
 
-            var rzp1 = new Razorpay(options);
+<form
+    id="success-form"
+    method="POST"
+    action="{% url 'payment_success' %}"
+    style="display: none;">
 
-            console.log("OPENING RAZORPAY");
+    {% csrf_token %}
 
-            rzp1.open();
+    <input
+        type="hidden"
+        name="razorpay_payment_id"
+        id="success-payment-id">
+
+    <input
+        type="hidden"
+        name="razorpay_order_id"
+        id="success-order-id">
+
+    <input
+        type="hidden"
+        name="razorpay_signature"
+        id="success-signature">
+
+</form>
+
+
+<!-- Failed payment form -->
+
+<form
+    id="failure-form"
+    method="POST"
+    action="{% url 'payment_failed' %}"
+    style="display: none;">
+
+    {% csrf_token %}
+
+</form>
+
+
+<!-- Razorpay Checkout -->
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const payButton = document.getElementById("pay-button");
+    const message = document.getElementById("payment-message");
+
+    const amountInPaise = Number("{{ amount|escapejs }}");
+    const razorpayKey = "{{ key|escapejs }}";
+    const razorpayOrderId = "{{ order_id|escapejs }}";
+
+    let checkoutOpened = false;
+    let paymentFailed = false;
+
+    function showMessage(text, type) {
+        message.textContent = text;
+        message.className = "payment-message visible " + type;
+    }
+
+    function resetPayButton() {
+        payButton.disabled = false;
+        payButton.innerText = "Pay ₹{{ amount_rupees|escapejs }} Now";
+    }
+
+    if (!payButton || !message) {
+        console.error("Payment page elements could not be found.");
+        return;
+    }
+
+    payButton.addEventListener("click", function () {
+
+        if (checkoutOpened) {
+            return;
+        }
+
+        if (typeof Razorpay === "undefined") {
+            showMessage(
+                "Razorpay could not be loaded. Check your internet connection and refresh the page.",
+                "error"
+            );
+            return;
+        }
+
+        if (
+            !razorpayKey ||
+            !razorpayOrderId ||
+            !Number.isSafeInteger(amountInPaise) ||
+            amountInPaise <= 0
+        ) {
+            showMessage(
+                "Invalid payment details. Please contact support.",
+                "error"
+            );
+            return;
+        }
+
+        checkoutOpened = true;
+        paymentFailed = false;
+
+        payButton.disabled = true;
+        payButton.innerText = "Opening Payment...";
+
+        const options = {
+
+            key: razorpayKey,
+
+            amount: amountInPaise,
+
+            currency: "INR",
+
+            name: "ShopNexa",
+
+            description: "Secure Payment for ShopNexa Order",
+
+            order_id: razorpayOrderId,
+
+            prefill: {
+                name: "{{ name|escapejs }}",
+                email: "{{ email|escapejs }}",
+                contact: "{{ phone|escapejs }}"
+            },
+
+            theme: {
+                color: "#0d6efd"
+            },
+
+            handler: function (response) {
+
+                console.log("RAZORPAY PAYMENT SUCCESS:", response);
+
+                if (
+                    !response.razorpay_payment_id ||
+                    !response.razorpay_order_id ||
+                    !response.razorpay_signature
+                ) {
+                    checkoutOpened = false;
+                    resetPayButton();
+
+                    showMessage(
+                        "Payment response is incomplete. Please contact support before retrying.",
+                        "error"
+                    );
+
+                    return;
+                }
+
+                showMessage(
+                    "Payment received. Verifying your payment. Please wait...",
+                    "info"
+                );
+
+                document.getElementById("success-payment-id").value =
+                    response.razorpay_payment_id;
+
+                document.getElementById("success-order-id").value =
+                    response.razorpay_order_id;
+
+                document.getElementById("success-signature").value =
+                    response.razorpay_signature;
+
+                document.getElementById("success-form").submit();
+            },
+
+            modal: {
+                ondismiss: function () {
+
+                    checkoutOpened = false;
+
+                    if (!paymentFailed) {
+                        resetPayButton();
+
+                        showMessage(
+                            "Payment window closed. Your order remains unpaid. You can retry.",
+                            "info"
+                        );
+                    }
+                }
+            }
         };
 
-    </script>
+        try {
 
-</body>
+            const razorpayInstance = new Razorpay(options);
 
-</html>
+            razorpayInstance.on(
+                "payment.failed",
+                async function (response) {
+
+                    paymentFailed = true;
+                    checkoutOpened = false;
+
+                    resetPayButton();
+
+                    const error = response.error || {};
+                    const metadata = error.metadata || {};
+
+                    console.error("RAZORPAY PAYMENT FAILURE:", error);
+
+                    const paymentId = metadata.payment_id;
+
+                    const failedOrderId =
+                        metadata.order_id || razorpayOrderId;
+
+                    console.log("Payment ID:", paymentId);
+                    console.log("Razorpay Order ID:", failedOrderId);
+
+                    if (!paymentId) {
+
+                        showMessage(
+                            (error.description ||
+                                "Payment could not be completed.") +
+                            " Your order remains unpaid. You can retry.",
+                            "error"
+                        );
+
+                        console.warn(
+                            "Razorpay did not provide a payment ID. Failure verification was not submitted."
+                        );
+
+                        return;
+                    }
+
+                    showMessage(
+                        "Payment failed. Verifying payment status...",
+                        "info"
+                    );
+
+                    try {
+
+                        const failureForm =
+                            document.getElementById("failure-form");
+
+                        const formData = new FormData(failureForm);
+
+                        formData.append(
+                            "razorpay_payment_id",
+                            paymentId
+                        );
+
+                        formData.append(
+                            "razorpay_order_id",
+                            failedOrderId
+                        );
+
+                        const result = await fetch(
+                            "{% url 'payment_failed' %}",
+                            {
+                                method: "POST",
+                                body: formData,
+                                credentials: "same-origin"
+                            }
+                        );
+
+                        const data = await result.json();
+
+                        console.log("Failure API status:", result.status);
+                        console.log("Failure API response:", data);
+
+                        if (result.ok && data.success) {
+
+                            showMessage(
+                                "Payment failed. Your order remains unpaid. You can retry.",
+                                "error"
+                            );
+
+                        } else {
+
+                            showMessage(
+                                data.message ||
+                                "Payment status could not be verified. Your order remains unpaid. Please retry.",
+                                "error"
+                            );
+
+                        }
+
+                    } catch (error) {
+
+                        console.error(
+                            "Failure verification error:",
+                            error
+                        );
+
+                        showMessage(
+                            "Unable to verify payment status. Your order remains unpaid. Please check your order before retrying.",
+                            "error"
+                        );
+                    }
+                }
+            );
+
+            razorpayInstance.open();
+
+            payButton.innerText = "Payment Window Opened";
+
+        } catch (error) {
+
+            console.error("RAZORPAY CHECKOUT ERROR:", error);
+
+            checkoutOpened = false;
+
+            resetPayButton();
+
+            showMessage(
+                "Unable to open the payment window. Please refresh and try again.",
+                "error"
+            );
+        }
+
+    });
+
+});
+</script>
+
+{% endblock %}

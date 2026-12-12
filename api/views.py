@@ -1,11 +1,10 @@
+from drf_spectacular.utils import extend_schema
 from rest_framework import viewsets
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import status
-
 from shop.models import Product, Order, OrderUpdate
-
 from .serializers import (
     ProductSerializer,
     OrderSerializer,
@@ -13,40 +12,22 @@ from .serializers import (
     RegisterSerializer
 )
 
-
 class ProductViewSet(viewsets.ReadOnlyModelViewSet):
     queryset = Product.objects.all()
     serializer_class = ProductSerializer
     permission_classes = [AllowAny]
 
 
-class OrderViewSet(viewsets.ModelViewSet):
+class OrderViewSet(viewsets.ReadOnlyModelViewSet):
+    queryset = Order.objects.all()
     serializer_class = OrderSerializer
     permission_classes = [IsAuthenticated]
 
     def get_queryset(self):
         return Order.objects.filter(user=self.request.user)
 
-    def update(self, request, *args, **kwargs):
-        return Response(
-            {"detail": "Orders cannot be modified after placement."},
-            status=status.HTTP_405_METHOD_NOT_ALLOWED
-        )
-
-    def partial_update(self, request, *args, **kwargs):
-        return Response(
-            {"detail": "Orders cannot be modified after placement."},
-            status=status.HTTP_405_METHOD_NOT_ALLOWED
-        )
-
-    def destroy(self, request, *args, **kwargs):
-        return Response(
-            {"detail": "Orders cannot be deleted."},
-            status=status.HTTP_405_METHOD_NOT_ALLOWED
-        )
-
-
 class OrderUpdateViewSet(viewsets.ReadOnlyModelViewSet):
+    queryset = OrderUpdate.objects.all()
     serializer_class = OrderUpdateSerializer
     permission_classes = [IsAuthenticated]
 
@@ -58,6 +39,18 @@ class OrderUpdateViewSet(viewsets.ReadOnlyModelViewSet):
         )
 
 
+@extend_schema(
+    request=RegisterSerializer,
+    responses={
+        201: {
+            "type": "object",
+            "properties": {
+                "message": {"type": "string"}
+            }
+        },
+        400: RegisterSerializer,
+    }
+)
 class RegisterView(APIView):
     permission_classes = [AllowAny]
 

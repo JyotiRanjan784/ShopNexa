@@ -1,0 +1,29 @@
+
+{% extends 'shop/basic.html' %}
+
+{% block title %}Email Verified | ShopNexa{% endblock %}
+
+{% block body %}
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow p-5 text-center">
+
+                <h1 class="text-success">✓</h1>
+
+                <h2>Email Verified!</h2>
+
+                <p class="text-muted mt-3">
+                    Your ShopNexa account has been successfully activated.
+                </p>
+
+                <a href="{% url 'authentication:login' %}"
+                   class="btn btn-primary mt-3">
+                    Go to Login
+                </a>
+
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,105 +1,470 @@
-<!doctype html>
-<html lang="en" xmlns="http://www.w3.org/1999/html">
-  <head>
-    <!-- Required meta tags -->
+{% load static %}
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <!-- Bootstrap 5.3 CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
 
-    <title> {% block title%} {% endblock %}</title>
-      <style>
-          {% block css %}
-          .neon-btn {
-              transition: 0.3s ease;
-          }
-          .neon-btn:hover {
-              box-shadow:
-                      0 0 10px #0ff,
-                      0 0 20px #0ff,
-                      0 0 40px #0ff;
-              border-color: #0ff;
-               color: #0ff;
-               background-color: transparent;
-          }
+    <title>{% block title %}ShopNexa | Online Shopping{% endblock %}</title>
 
-          .product-image-box {
-              height: 230px;
-              width: 100%;
-              display: flex;
-              align-items: center;
-              justify-content: center;
-              overflow: hidden;
-              background: #fff;
-          }
-          .product-image-box img {
-              width: 100%;
-              height: 100%;
-              object-fit: contain;
-              display: block;
-          }
-          {% endblock %}
-      </style>
-  </head>
-  <body>
-  {% load static %}
-  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-      <div class="container-fluid">
-          <a class="navbar-brand" href="/shop">E-com Cart!</a>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-              <span class="navbar-toggler-icon"></span>
-          </button>
-          <div class="collapse navbar-collapse" id="navbarSupportedContent">
-              <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                  <li class="nav-item">
-                      <a class="nav-link active" aria-current="page" href="/shop">Home</a>
-                  </li>
-                  <li class="nav-item">
-                      <a class="nav-link" href="/shop/about">About Us</a>
-                  </li>
+    <!-- Global CSS -->
+    <style>
+        .neon-btn {
+            transition: 0.3s ease;
+        }
 
-                  <li class="nav-item">
-                      <a class="nav-link" href="/shop/tracker">Tracker</a>
-                  </li>
+        .neon-btn:hover {
+            box-shadow:
+                0 0 10px #0ff,
+                0 0 20px #0ff,
+                0 0 40px #0ff;
+            border-color: #0ff;
+            color: #0ff;
+            background-color: transparent;
+        }
 
-                  <li class="nav-item">
-                      <a class="nav-link" href="/blog">Blog</a>
-                  </li>
+        .product-image-box {
+            height: 230px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: #fff;
+        }
 
-                  <li class="nav-item">
-                      <a class="nav-link" href="/shop/contact">Contact Us</a>
-                  </li>
-              </ul>
-             <form method="GET" action="{% url 'Search' %}" class="d-flex">
-                 <input
-                         type="search"
-                         name="search"
-                         placeholder="Search"
-                         class="form-control me-2"
-                         required
-                 >
-                 <button type="submit" class="btn btn-success">
-                     Search
-                 </button>
-             </form>
-              <button type="button"
-                      class="btn btn-secondary mx-2"
-                      id="popcart"
-                      data-bs-container="body"
-                      data-bs-toggle="popover"
-                      data-bs-trigger="click"
-                      data-bs-placement="bottom"
-                      data-bs-html="true"
-                      data-bs-offset="0,10">
-                  Cart(<span id="cart">0</span>)
-                  </button>
-          </div>
-      </div>
-  </nav>
-  {% block body %} {% endblock %}
-  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  {% block js %} {% endblock %}
-  </body>
+        .product-image-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+    </style>
+
+    <!-- ShopNexa Navbar CSS -->
+    <style>
+        /* Main Navbar */
+        .shopnexa-navbar {
+            padding: 10px 18px;
+            background: #171c24 !important;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.18);
+            position: relative;
+            z-index: 1030;
+        }
+
+        /* Brand */
+        .shopnexa-brand {
+            font-size: 25px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            color: #ffffff !important;
+            white-space: nowrap;
+            margin-right: 20px;
+            transition: 0.3s ease;
+        }
+
+        .shopnexa-brand:hover {
+            color: #38bdf8 !important;
+        }
+
+        /* Navigation Links */
+        .shopnexa-navbar .navbar-nav .nav-link {
+            color: #cbd5e1 !important;
+            font-weight: 500;
+            padding: 9px 10px;
+            margin: 0 2px;
+            border-radius: 8px;
+            white-space: nowrap;
+            transition: all 0.25s ease;
+        }
+
+        .shopnexa-navbar .navbar-nav .nav-link:hover {
+            color: #ffffff !important;
+            background: rgba(255, 255, 255, 0.10);
+        }
+
+        /* Account Dropdown */
+        .account-dropdown {
+            color: #38bdf8 !important;
+            font-weight: 600 !important;
+            padding: 9px 12px !important;
+            border-radius: 22px !important;
+            white-space: nowrap;
+        }
+
+        .account-dropdown:hover,
+        .account-dropdown:focus {
+            color: #ffffff !important;
+            background: rgba(56, 189, 248, 0.12);
+        }
+
+        .shopnexa-navbar .dropdown-menu {
+            min-width: 185px;
+            padding: 8px;
+            margin-top: 10px;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .shopnexa-navbar .dropdown-item {
+            padding: 9px 12px;
+            border-radius: 6px;
+            font-weight: 500;
+        }
+
+        .shopnexa-navbar .dropdown-item:hover {
+            background: #f1f5f9;
+        }
+
+        /* Login and Register */
+        .account-nav-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px 15px !important;
+            margin: 2px 4px !important;
+            border: 1px solid #38bdf8;
+            border-radius: 22px !important;
+            color: #38bdf8 !important;
+            font-weight: 600 !important;
+            white-space: nowrap;
+            transition: all 0.3s ease;
+        }
+
+        .account-nav-btn:hover {
+            background: #38bdf8 !important;
+            color: #111827 !important;
+        }
+
+        /* Search */
+        .nav-search-form {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .nav-search {
+            width: 205px;
+            min-width: 0;
+            border-radius: 22px;
+            padding: 9px 15px;
+            border: 1px solid #475569;
+            background: #ffffff;
+            transition: all 0.3s ease;
+        }
+
+        .nav-search:focus {
+            border-color: #38bdf8;
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+        }
+
+        .nav-search-btn {
+            border-radius: 22px;
+            padding: 8px 16px;
+            font-weight: 600;
+            white-space: nowrap;
+            transition: all 0.3s ease;
+        }
+
+        .nav-search-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Cart */
+        .nav-cart-btn {
+            border: 1px solid #64748b;
+            border-radius: 22px;
+            padding: 9px 15px;
+            background: #334155;
+            color: #ffffff;
+            font-weight: 600;
+            white-space: nowrap;
+            transition: all 0.3s ease;
+        }
+
+        .nav-cart-btn:hover {
+            background: #475569;
+            border-color: #38bdf8;
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        /* Mobile Toggle */
+        .shopnexa-navbar .navbar-toggler {
+            border-color: #64748b;
+            padding: 7px 10px;
+        }
+
+        .shopnexa-navbar .navbar-toggler:focus {
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+        }
+
+        /* Collapsed Navbar: tablets and laptops below 1400px */
+        @media (max-width: 1399.98px) {
+            .shopnexa-navbar {
+                padding: 10px 16px;
+            }
+
+            .shopnexa-navbar .navbar-collapse {
+                padding-top: 12px;
+            }
+
+            .shopnexa-navbar .navbar-nav {
+                align-items: flex-start !important;
+                margin-top: 5px;
+            }
+
+            .shopnexa-navbar .navbar-nav .nav-link {
+                display: inline-flex;
+                width: fit-content;
+                margin: 3px 0;
+            }
+
+            .shopnexa-navbar .dropdown-menu {
+                margin-top: 2px;
+            }
+
+            .nav-search-form {
+                width: 100%;
+                margin: 12px 0 8px;
+            }
+
+            .nav-search {
+                flex: 1;
+                width: auto;
+            }
+
+            .nav-cart-btn {
+                margin: 5px 0 10px;
+            }
+        }
+
+        /* Small Mobile Screens */
+        @media (max-width: 575.98px) {
+            .shopnexa-brand {
+                font-size: 22px;
+                margin-right: 8px;
+            }
+
+            .nav-search-form {
+                flex-wrap: wrap;
+            }
+
+            .nav-search {
+                width: 100%;
+                flex-basis: 100%;
+            }
+
+            .nav-search-btn {
+                width: 100%;
+            }
+
+            .nav-cart-btn {
+                width: fit-content;
+            }
+        }
+    </style>
+
+    <!-- CSS supplied by child templates -->
+    {% block css %}{% endblock %}
+
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-xxl navbar-dark shopnexa-navbar">
+
+        <div class="container-fluid">
+
+            <!-- Brand -->
+            <a class="navbar-brand shopnexa-brand" href="{% url 'index' %}">
+                ShopNexa
+            </a>
+
+            <!-- Mobile Toggle -->
+            <button
+                class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedContent"
+                aria-controls="navbarSupportedContent"
+                aria-expanded="false"
+                aria-label="Toggle navigation"
+            >
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+
+                <!-- Main Navigation -->
+                <ul class="navbar-nav me-auto mb-2 mb-xxl-0">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'index' %}">
+                            Home
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'AboutUs' %}">
+                            About Us
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'TrackingStatus' %}">
+                            Tracker
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="/blog/">
+                            Blog
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'ContactUs' %}">
+                            Contact Us
+                        </a>
+                    </li>
+
+                </ul>
+
+                <!-- Account Navigation -->
+                <ul class="navbar-nav align-items-xxl-center account-nav">
+
+                    {% if user.is_authenticated %}
+
+                        <li class="nav-item dropdown">
+
+                            <a
+                                class="nav-link dropdown-toggle account-dropdown"
+                                href="#"
+                                id="accountDropdown"
+                                role="button"
+                                data-bs-toggle="dropdown"
+                                aria-expanded="false"
+                            >
+                                👤 {{ user.first_name|default:user.username }}
+                            </a>
+
+                            <ul
+                                class="dropdown-menu dropdown-menu-end"
+                                aria-labelledby="accountDropdown"
+                            >
+
+                                <li>
+                                    <a
+                                        class="dropdown-item"
+                                        href="{% url 'CustomerDashboard' %}"
+                                    >
+                                        👤 My Dashboard
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <hr class="dropdown-divider">
+                                </li>
+
+                                <li>
+                                    <form
+                                        method="POST"
+                                        action="{% url 'authentication:logout' %}"
+                                    >
+                                        {% csrf_token %}
+
+                                        <button
+                                            type="submit"
+                                            class="dropdown-item text-danger"
+                                        >
+                                            ↪ Logout
+                                        </button>
+                                    </form>
+                                </li>
+
+                            </ul>
+
+                        </li>
+
+                    {% else %}
+
+                        <li class="nav-item">
+                            <a
+                                class="nav-link account-nav-btn"
+                                href="{% url 'authentication:login' %}"
+                            >
+                                Login
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a
+                                class="nav-link account-nav-btn"
+                                href="{% url 'authentication:register' %}"
+                            >
+                                Register
+                            </a>
+                        </li>
+
+                    {% endif %}
+
+                </ul>
+
+                <!-- Product Search -->
+                <form
+                    method="GET"
+                    action="{% url 'Search' %}"
+                    class="nav-search-form ms-xxl-3"
+                >
+                    <input
+                        type="search"
+                        name="search"
+                        placeholder="Search products..."
+                        class="form-control nav-search"
+                        required
+                    >
+
+                    <button
+                        type="submit"
+                        class="btn btn-success nav-search-btn"
+                    >
+                        Search
+                    </button>
+                </form>
+
+                <!-- Shopping Cart -->
+                <button
+                    type="button"
+                    class="btn nav-cart-btn ms-xxl-3"
+                    id="popcart"
+                    data-bs-container="body"
+                    data-bs-toggle="popover"
+                    data-bs-trigger="click"
+                    data-bs-placement="bottom"
+                    data-bs-html="true"
+                    data-bs-offset="0,10"
+                >
+                    🛒 Cart (<span id="cart">0</span>)
+                </button>
+
+            </div>
+        </div>
+    </nav>
+
+    {% block body %}{% endblock %}
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    {% block js %}{% endblock %}
+
+</body>
 </html>

@@ -1,0 +1,329 @@
+
+{% extends 'shop/basic.html' %}
+
+{% block title %}ShopNexa | My Dashboard{% endblock %}
+
+{% block css %}
+
+<style>
+
+.dashboard-card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+    height: 100%;
+}
+
+.dashboard-stat {
+    font-size: 28px;
+    font-weight: bold;
+    color: #0d6efd;
+}
+
+.dashboard-heading {
+    font-weight: 700;
+}
+
+.profile-info p {
+    margin-bottom: 12px;
+}
+
+.dashboard-actions,
+.order-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.order-status-badge {
+    white-space: nowrap;
+}
+
+@media (max-width: 576px) {
+    .dashboard-stat {
+        font-size: 24px;
+    }
+
+    .dashboard-actions a {
+        margin-bottom: 5px;
+    }
+}
+
+</style>
+
+{% endblock %}
+
+
+{% block body %}
+<div class="container my-5">
+
+    <div class="d-flex justify-content-between align-items-center flex-wrap mb-4">
+        <div>
+            <h2 class="dashboard-heading">My Dashboard</h2>
+
+            <p class="text-muted mb-0">
+                Welcome, {{ request.user.username }}!
+            </p>
+        </div>
+
+        <a href="{% url 'index' %}" class="btn btn-outline-primary">
+            Continue Shopping
+        </a>
+    </div>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} alert-dismissible fade show">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="card dashboard-card p-4 mb-4">
+
+        <div class="d-flex justify-content-between align-items-center flex-wrap">
+
+            <h4 class="mb-3">My Profile</h4>
+
+            <div class="dashboard-actions mb-3">
+
+                <a href="{% url 'EditProfile' %}"
+                   class="btn btn-outline-primary btn-sm">
+                    ✏️ Edit Profile
+                </a>
+
+                <a href="{% url 'ChangePassword' %}"
+                   class="btn btn-outline-danger btn-sm">
+                    🔒 Change Password
+                </a>
+
+            </div>
+        </div>
+
+        <div class="profile-info">
+
+            <p>
+                <strong>Username:</strong>
+                {{ request.user.username }}
+            </p>
+
+            <p>
+                <strong>First Name:</strong>
+                {{ request.user.first_name|default:"Not provided" }}
+            </p>
+
+            <p>
+                <strong>Last Name:</strong>
+                {{ request.user.last_name|default:"Not provided" }}
+            </p>
+
+            <p class="mb-0">
+                <strong>Email:</strong>
+                {{ request.user.email|default:"Not provided" }}
+            </p>
+
+        </div>
+    </div>
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-4">
+            <div class="card dashboard-card p-4">
+
+                <h6 class="text-muted">Total Orders</h6>
+
+                <div class="dashboard-stat">
+                    {{ total_orders }}
+                </div>
+
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card dashboard-card p-4">
+
+                <h6 class="text-muted">Paid Orders</h6>
+
+                <div class="dashboard-stat">
+                    {{ paid_orders }}
+                </div>
+
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card dashboard-card p-4">
+
+                <h6 class="text-muted">Net Spending</h6>
+
+                <div class="dashboard-stat">
+                    ₹{{ total_spent|floatformat:2 }}
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <div class="card dashboard-card p-4">
+
+        <h4 class="mb-3">My Orders</h4>
+
+        {% if orders %}
+
+            <div class="table-responsive">
+
+                <table class="table table-bordered table-hover align-middle">
+
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Date</th>
+                            <th>Amount</th>
+                            <th>Payment Status</th>
+                            <th>Order Status</th>
+                            <th>Refund Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for order in orders %}
+
+                            <tr>
+
+                                <td>#{{ order.order_id }}</td>
+
+                                <td>
+                                    {{ order.created_at|date:"d M Y" }}
+                                </td>
+
+                                <td>
+                                    ₹{{ order.amount }}
+                                </td>
+
+                                <td>
+
+                                    {% if order.paid %}
+                                        <span class="badge bg-success">
+                                            Paid
+                                        </span>
+
+                                    {% elif order.payment_status == 'Failed' %}
+                                        <span class="badge bg-danger">
+                                            Failed
+                                        </span>
+
+                                    {% else %}
+                                        <span class="badge bg-warning text-dark">
+                                            {{ order.payment_status }}
+                                        </span>
+                                    {% endif %}
+
+                                </td>
+
+                                <td>
+
+                                    {% if order.order_status == 'Cancelled' %}
+                                        <span class="badge bg-danger order-status-badge">
+                                            Cancelled
+                                        </span>
+
+                                    {% elif order.order_status == 'Delivered' %}
+                                        <span class="badge bg-success order-status-badge">
+                                            Delivered
+                                        </span>
+
+                                    {% elif order.order_status == 'Shipped' %}
+                                        <span class="badge bg-info text-dark order-status-badge">
+                                            Shipped
+                                        </span>
+
+                                    {% elif order.order_status == 'Processing' %}
+                                        <span class="badge bg-primary order-status-badge">
+                                            Processing
+                                        </span>
+
+                                    {% else %}
+                                        <span class="badge bg-secondary order-status-badge">
+                                            Awaiting Payment
+                                        </span>
+                                    {% endif %}
+
+                                </td>
+
+                                <td>
+
+                                    {% if order.refund_status == 'Processed' %}
+                                        <span class="badge bg-success">
+                                            Processed
+                                        </span>
+
+                                    {% elif order.refund_status == 'Failed' %}
+                                        <span class="badge bg-danger">
+                                            Failed
+                                        </span>
+
+                                    {% elif order.refund_status == 'Pending' or order.refund_status == 'Initiating' %}
+                                        <span class="badge bg-warning text-dark">
+                                            {{ order.refund_status }}
+                                        </span>
+
+                                    {% else %}
+                                        <span class="text-muted">—</span>
+                                    {% endif %}
+
+                                </td>
+
+                                <td>
+
+                                    <div class="order-actions">
+
+                                        <a
+                                            href="{% url 'OrderDetail' order.order_id %}"
+                                            class="btn btn-sm btn-primary"
+                                        >
+                                            View Details
+                                        </a>
+
+                                        <a
+                                            href="{% url 'TrackingStatus' %}"
+                                            class="btn btn-sm btn-outline-success"
+                                        >
+                                            Track Order
+                                        </a>
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        {% else %}
+
+            <div class="alert alert-info mb-0">
+
+                You haven't placed any orders using this account yet.
+
+                <a href="{% url 'index' %}">
+                    Start shopping
+                </a>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+{% endblock %}

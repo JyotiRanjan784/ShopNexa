@@ -1,146 +1,606 @@
+
 {% extends 'shop/basic.html' %}
-{% block title%} Checkout - E-com website {% endblock %}
+
+{% block title %}Checkout | ShopNexa{% endblock %}
+
+{% block css %}
+<style>
+.checkout-page {
+    padding-top: 35px;
+    padding-bottom: 60px;
+}
+
+.checkout-heading {
+    font-size: 27px;
+    font-weight: 700;
+    color: #212529;
+}
+
+.checkout-subheading {
+    color: #6c757d;
+    font-size: 14px;
+}
+
+.checkout-card {
+    background: #ffffff;
+    border: 1px solid #e9ecef;
+    border-radius: 15px;
+    padding: 28px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.04);
+    margin-bottom: 25px;
+}
+
+.checkout-step {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #e8edff;
+    color: #1e40af;
+    font-weight: 700;
+    margin-right: 10px;
+}
+
+.checkout-section-title {
+    font-size: 21px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.checkout-items .list-group-item {
+    padding: 16px;
+    border-color: #e9ecef;
+}
+
+.checkout-total {
+    background: #f8f9fc;
+    border-radius: 10px;
+    padding: 18px;
+    margin-top: 20px;
+}
+
+.checkout-total h5 {
+    margin-bottom: 0;
+    font-weight: 700;
+}
+
+.total-amount {
+    color: #198754;
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.form-label {
+    font-weight: 600;
+    color: #343a40;
+}
+
+.form-control {
+    padding: 11px 13px;
+    border-radius: 8px;
+}
+
+.form-control:focus {
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 0.2rem rgba(79,70,229,0.12);
+}
+
+.place-order-btn {
+    padding: 12px 28px;
+    font-weight: 600;
+    border-radius: 9px;
+}
+
+.checkout-note {
+    color: #6c757d;
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+@media (max-width: 768px) {
+    .checkout-card {
+        padding: 18px;
+    }
+
+    .checkout-heading {
+        font-size: 23px;
+    }
+
+    .checkout-section-title {
+        font-size: 19px;
+    }
+}
+</style>
+{% endblock %}
+
+
 {% block body %}
 
-<div class="container mt-3">
-    <div class="row">
-        <div class="col-md-8 mx-auto my-4 p-4 border rounded">
+<div class="container checkout-page">
 
-            <h2>Step 1 - E-com website Express - Review Your Cart Items</h2>
-
-            <div class="mt-3">
-                <ul class="list-group" id="items"></ul>
-                <nav>
-                    <ol class="breadcrumb mt-3">
-                        <li class="breadcrumb-item active">
-                            Your Cart Total Is <b>Rs. <span id="totalPrice">0</span></b>
-                        </li>
-                    </ol>
-                </nav>
-            </div>
-        </div>
+    <div class="mb-4">
+        <h2 class="checkout-heading">Secure Checkout</h2>
+        <p class="checkout-subheading">
+            Review your items and provide your delivery details.
+        </p>
     </div>
-</div>
 
-    <div class="container">
-    <div class="col-md-8 mx-auto p-4 border rounded">
-
-        <h2 class="mb-3">Step 2 - Enter Address Details</h2>
-        <form method="post" action="/shop/checkout/" id="checkoutForm">
-        {% csrf_token %}
-        <input type="hidden" name="items_json" id="itemJson">
-        <div class="row mb-3">
-            <div class="col-md-6">
-            <label for="inputName" class="form-label">Name</label>
-            <input type="text" class="form-control" id="inputName" name="name" placeholder="Enter your Name">
-        </div>
-
-            <div class="col-md-6">
-                <label for="inputEmail4" class="form-label">Email</label>
-                <input type="email" class="form-control" id="inputEmail4" name="email" placeholder="Email">
-            </div>
-        </div>
-
-        <div class="mb-3">
-            <label for="inputAddress" class="form-label">Address</label>
-            <input type="text" class="form-control" id="inputAddress" name="address" placeholder="1234 Main St">
-        </div>
-
-        <div class="mb-3">
-            <label for="inputAddress2" class="form-label">Address 2(Optional)</label>
-            <input type="text" class="form-control" id="inputAddress2" name="address2" placeholder="Apartment, studio, or floor">
-        </div>
-
-        <div class="row mb-3">
-            <div class="col-md-6">
-                <label for="inputCity" class="form-label">City</label>
-                <input type="text" class="form-control" id="inputCity" name="city">
-            </div>
-
-            <div class="col-md-4">
-                <label for="inputState" class="form-label">State</label>
-                <input type="text" class="form-control" id="inputState" name="state" placeholder="Enter State">
-            </div>
-
-            <div class="col-md-2">
-                <label for="inputZip" class="form-label">Zip</label>
-                <input type="text" class="form-control" id="inputZip" name="zip_code">
-            </div>
-
-            <div class="col-md-2">
-                <label for="inputPhone" class="form-label">Phone Number</label>
-                <input type="tel" class="form-control" id="inputPhone" name="phone">
-            </div>
-        </div>
-        <button type="submit" class="btn btn-primary">Place Order</button>
-    </form>
 
 {% if thank %}
 
-<div class="container mt-4">
-    <div class="alert alert-success">
-        <h4>Order placed successfully!</h4>
+<div class="checkout-card">
+    <div class="alert alert-success mb-0">
+
+        <h4 class="alert-heading">
+            Order placed successfully!
+        </h4>
 
         <p>
+            Your order has been created successfully.
+        </p>
+
+        <hr>
+
+        <p class="mb-3">
             Your Order ID is:
             <strong>{{ order_id }}</strong>
         </p>
 
-        <a href="{% url 'payment' %}?order_id={{ order_id }}"
-           class="btn btn-success">
-            Continue to Payment
-        </a>
+        {% if payment_method == 'razorpay' %}
+
+            <p>
+                Continue to Razorpay to complete your payment.
+            </p>
+
+            <a href="{% url 'payment' %}?order_id={{ order_id }}"
+               class="btn btn-success">
+                Continue to Payment
+            </a>
+
+        {% elif payment_method == 'cod' %}
+
+            <p>
+                Your Cash on Delivery order has been placed.
+                Payment is pending until cash is collected on delivery.
+            </p>
+
+            <span class="badge bg-warning text-dark">
+                Cash on Delivery
+            </span>
+
+        {% elif payment_method == 'upi' %}
+
+            <p>
+                Your Manual UPI order has been created.
+                Payment is pending until the transaction is verified.
+            </p>
+
+            <span class="badge bg-info text-dark">
+                Awaiting UPI Verification
+            </span>
+
+        {% endif %}
+
     </div>
 </div>
 
-{% endif %}
+{% else %}
+
+
+    {% if errors %}
+    <div class="alert alert-danger mb-4" role="alert">
+
+        <h5 class="alert-heading">
+            Unable to place your order
+        </h5>
+
+        <ul class="mb-0">
+            {% for error in errors %}
+                <li>{{ error }}</li>
+            {% endfor %}
+        </ul>
+
+    </div>
+    {% endif %}
+
+
+    <div class="checkout-card">
+
+        <h3 class="checkout-section-title">
+            <span class="checkout-step">1</span>
+            Review Your Cart
+        </h3>
+
+        <ul class="list-group checkout-items" id="items">
+        </ul>
+
+        <div class="checkout-total d-flex justify-content-between align-items-center">
+
+            <h5>Cart Total</h5>
+
+            <span class="total-amount">
+                ₹<span id="totalPrice">0.00</span>
+            </span>
+
+        </div>
+
+        <p class="checkout-note">
+            Please verify your products and quantities before placing your order.
+        </p>
+
+    </div>
+
+
+    <div class="checkout-card">
+
+        <h3 class="checkout-section-title">
+            <span class="checkout-step">2</span>
+            Delivery Details
+        </h3>
+
+        <form method="post"
+              action="/shop/checkout/"
+              id="checkoutForm">
+
+            {% csrf_token %}
+
+            <input type="hidden"
+                   name="items_json"
+                   id="itemJson">
+
+
+            <div class="row mb-3">
+
+                <div class="col-md-6 mb-3 mb-md-0">
+
+                    <label for="inputName" class="form-label">
+                        Full Name
+                    </label>
+
+                    <input type="text"
+                           class="form-control"
+                           id="inputName"
+                           name="name"
+                           maxlength="50"
+                           value="{{ form_data.name|default:'' }}"
+                           placeholder="Enter your full name"
+                           required>
+
+                </div>
+
+
+                <div class="col-md-6">
+
+                    <label for="inputEmail4" class="form-label">
+                        Email Address
+                    </label>
+
+                    <input type="email"
+                           class="form-control"
+                           id="inputEmail4"
+                           name="email"
+                           maxlength="70"
+                           value="{{ form_data.email|default:'' }}"
+                           placeholder="Enter your email"
+                           required>
+
+                </div>
+
+            </div>
+
+
+            <div class="mb-3">
+
+                <label for="inputAddress" class="form-label">
+                    Complete Address
+                </label>
+
+                <input type="text"
+                       class="form-control"
+                       id="inputAddress"
+                       name="address"
+                       maxlength="200"
+                       value="{{ form_data.address|default:'' }}"
+                       placeholder="House number, street, area"
+                       required>
+
+            </div>
+
+
+            <div class="row mb-3">
+
+                <div class="col-md-5 mb-3 mb-md-0">
+
+                    <label for="inputCity" class="form-label">
+                        City
+                    </label>
+
+                    <input type="text"
+                           class="form-control"
+                           id="inputCity"
+                           name="city"
+                           maxlength="50"
+                           value="{{ form_data.city|default:'' }}"
+                           placeholder="Enter city"
+                           required>
+
+                </div>
+
+
+                <div class="col-md-4 mb-3 mb-md-0">
+
+                    <label for="inputState" class="form-label">
+                        State
+                    </label>
+
+                    <input type="text"
+                           class="form-control"
+                           id="inputState"
+                           name="state"
+                           maxlength="50"
+                           value="{{ form_data.state|default:'' }}"
+                           placeholder="Enter state"
+                           required>
+
+                </div>
+
+
+                <div class="col-md-3">
+
+                    <label for="inputZip" class="form-label">
+                        PIN Code
+                    </label>
+
+                    <input type="text"
+                           class="form-control"
+                           id="inputZip"
+                           name="zip_code"
+                           maxlength="6"
+                           value="{{ form_data.zip_code|default:'' }}"
+                           pattern="[0-9]{6}"
+                           inputmode="numeric"
+                           placeholder="6 digits"
+                           title="Enter a valid 6-digit PIN code"
+                           required>
+
+                </div>
+
+            </div>
+
+
+            <div class="mb-4">
+
+                <label for="inputPhone" class="form-label">
+                    Phone Number
+                </label>
+
+                <input type="tel"
+                       class="form-control"
+                       id="inputPhone"
+                       name="phone"
+                       maxlength="15"
+                       value="{{ form_data.phone|default:'' }}"
+                       placeholder="Enter your phone number"
+                       required>
+
+            </div>
+
+            <div class="mb-4">
+                <h4 class="checkout-section-title">
+                    <span class="checkout-step">3</span>
+                    Select Payment Method
+                </h4>
+
+                <div class="form-check border rounded p-3 mb-2">
+                    <input
+                            class="form-check-input"
+                            type="radio"
+                            name="payment_method"
+                            id="paymentRazorpay"
+                            value="razorpay"
+                            {% if form_data.payment_method|default:'razorpay' == 'razorpay' %}checked{% endif %}
+                    >
+                    <label class="form-check-label" for="paymentRazorpay">
+                        <strong>Razorpay</strong>
+                        <div class="text-muted small">
+                            Pay securely using available online payment options.
+                        </div>
+                    </label>
+                </div>
+
+                <div class="form-check border rounded p-3 mb-2">
+                    <input
+                            class="form-check-input"
+                            type="radio"
+                            name="payment_method"
+                            id="paymentCOD"
+                            value="cod"
+                            {% if form_data.payment_method == 'cod' %}checked{% endif %}
+                    >
+
+                    <label class="form-check-label" for="paymentCOD">
+                        <strong>Cash on Delivery (COD)</strong>
+                        <div class="text-muted small">
+                            Pay when your order is delivered.
+                        </div>
+                    </label>
+                </div>
+
+                <div class="form-check border rounded p-3 mb-2">
+                    <input
+                            class="form-check-input"
+                            type="radio"
+                            name="payment_method"
+                            id="paymentUPI"
+                            value="upi"
+                            {% if form_data.payment_method == 'upi' %}checked{% endif %}
+                    >
+                    <label class="form-check-label" for="paymentUPI">
+                        <strong>Manual UPI</strong>
+                        <div class="text-muted small">
+                            Pay using UPI and submit your transaction reference
+                            for verification.
+                        </div>
+                    </label>
+                </div>
+            </div>
+
+            <button type="submit"
+                    class="btn btn-primary place-order-btn"
+                    id="placeOrderBtn">
+
+                Place Order
+
+            </button>
+
+            <p class="checkout-note">
+                Your order will be created before proceeding to payment.
+            </p>
+
+        </form>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
 {% endblock %}
+
+
 {% block js %}
+
+{% if not thank %}
+
 <script>
 
 let cart = JSON.parse(localStorage.getItem('cart') || '{}');
-let itemsContainer = document.getElementById('items');
-itemsContainer.innerHTML = "";
-let totalPrice = 0;
-if (Object.keys(cart).length === 0) {
-    itemsContainer.innerHTML = "<li class='list-group-item'>Your cart is empty</li>";
-} else {
 
-    for (let item in cart) {
-        let name = cart[item].name;
-        let qty = cart[item].qty;
-        let price = cart[item].price;
-        console.log("PRICE:", price)
-        let itemTotal = qty * price;
-        totalPrice += itemTotal;
-        itemsContainer.innerHTML += `
-        <li class="list-group-item d-flex justify-content-between">
-            ${name} (₹${price} × ${qty})
-            <span>₹${itemTotal}</span>
-        </li>`;
-    }
+let itemsContainer = document.getElementById('items');
+
+let totalPrice = 0;
+
+
+if (Object.keys(cart).length === 0) {
+
+    let emptyItem = document.createElement('li');
+
+    emptyItem.className = 'list-group-item text-center text-muted';
+
+    emptyItem.textContent = 'Your cart is empty. Please add products first.';
+
+    itemsContainer.appendChild(emptyItem);
+
+    document.getElementById('placeOrderBtn').disabled = true;
+
 }
 
-document.getElementById('totalPrice').innerText = totalPrice;
+else {
 
-// FORM SUBMIT
+    for (let item in cart) {
+
+        let name = cart[item].name;
+
+        let qty = Number(cart[item].qty);
+
+        let price = Number(cart[item].price);
+
+        let itemTotal = qty * price;
+
+        totalPrice += itemTotal;
+
+
+        let listItem = document.createElement('li');
+
+        listItem.className =
+            'list-group-item d-flex justify-content-between align-items-center flex-wrap gap-2';
+
+
+        let productDetails = document.createElement('div');
+
+        let productName = document.createElement('strong');
+
+        productName.textContent = name;
+
+
+        let productQuantity = document.createElement('div');
+
+        productQuantity.className = 'text-muted small';
+
+        productQuantity.textContent =
+            '₹' + price.toFixed(2) + ' × ' + qty;
+
+
+        productDetails.appendChild(productName);
+
+        productDetails.appendChild(productQuantity);
+
+
+        let productTotal = document.createElement('strong');
+
+        productTotal.textContent = '₹' + itemTotal.toFixed(2);
+
+
+        listItem.appendChild(productDetails);
+
+        listItem.appendChild(productTotal);
+
+
+        itemsContainer.appendChild(listItem);
+
+    }
+
+}
+
+
+document.getElementById('totalPrice').innerText =
+    totalPrice.toFixed(2);
+
+
 document.getElementById('checkoutForm').addEventListener('submit', function(e) {
-        let cart = JSON.parse(localStorage.getItem('cart') || '{}');
-        if (Object.keys(cart).length === 0){
-            e.preventDefault();
-            alert("Cart is empty. Add items first.");
-            return;
-        }
-        document.getElementById('itemJson').value = JSON.stringify(cart);
-        console.log("FINAL JSON:", document.getElementById('itemJson').value);
+
+    let currentCart = JSON.parse(localStorage.getItem('cart') || '{}');
+
+
+    if (Object.keys(currentCart).length === 0) {
+
+        e.preventDefault();
+
+        alert('Your cart is empty. Please add products first.');
+
+        return;
+
+    }
+
+
+    document.getElementById('itemJson').value =
+        JSON.stringify(currentCart);
+
+
+    console.log(
+        'FINAL ORDER JSON:',
+        document.getElementById('itemJson').value
+    );
+
 });
 
-{% if thank %}
-
-alert("Thanks! Your order ID is {{ order_id }}");
-localStorage.removeItem('cart');
+</script>
 
 {% endif %}
 
+
+{% if thank %}
+
+<script>
+
+alert("Thanks! Your order ID is {{ order_id }}");
+
+localStorage.removeItem('cart');
+
 </script>
+
+{% endif %}
+
 {% endblock %}
