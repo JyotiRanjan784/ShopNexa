@@ -1,4 +1,4 @@
-# ShopNexa – Django E-Commerce Platform
+# ShopNexa
 
 ShopNexa is a full-stack e-commerce web application built using **Python, Django, PostgreSQL, and Django REST Framework**. It provides product browsing, shopping cart functionality, secure checkout, payment processing, order management, inventory tracking, user authentication, and REST API integration.
 
