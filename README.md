@@ -4,6 +4,14 @@ ShopNexa is a full-stack e-commerce web application built using **Python, Django
 
 The project is designed to demonstrate practical backend development, database management, API development, authentication, payment integration, and deployment configuration.
 
+## Live Demo
+
+**Live Application:** https://shopnexa-jr1a.onrender.com/
+
+**API Documentation:** https://shopnexa-jr1a.onrender.com/api/docs/
+
+> Note: The application is hosted on Render's free instance. The first request after a period of inactivity may take some time to load.
+
 ## Features
 
 ### E-Commerce
@@ -214,11 +222,13 @@ python manage.py runserver
 
 ### 10. Open the application
 
+**Local Application:**
+
 ```text
 http://127.0.0.1:8000/
 ```
 
-Admin panel:
+**Local Admin Panel:**
 
 ```text
 http://127.0.0.1:8000/admin/
@@ -262,13 +272,17 @@ Authorization: Bearer <access_token>
 
 ShopNexa uses `drf-spectacular` to generate OpenAPI documentation and provide Swagger UI.
 
+**Live API Documentation:**
+
+https://shopnexa-jr1a.onrender.com/api/docs/
+
 The documentation route is configured in:
 
 ```text
 Ecomwebsite/urls.py
 ```
 
-For example, if configured:
+For local development:
 
 ```text
 http://127.0.0.1:8000/api/docs/
@@ -332,7 +346,7 @@ Deployment configuration includes:
 ### Render Start Command
 
 ```bash
-python manage.py migrate && gunicorn Ecomwebsite.wsgi:application
+python manage.py migrate && gunicorn Ecomwebsite.wsgi:application --bind 0.0.0.0:$PORT
 ```
 
 Production environment variables must be configured in the Render dashboard. Set `DJANGO_DEBUG=False` and configure the production domain in `DJANGO_ALLOWED_HOSTS` and `CSRF_TRUSTED_ORIGINS`.
