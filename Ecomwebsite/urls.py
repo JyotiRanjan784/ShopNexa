@@ -1,5 +1,5 @@
-
 from django.contrib import admin
+from django.views.generic import RedirectView
 from django.urls import path, include
 from drf_spectacular.views import (
     SpectacularAPIView,
@@ -9,7 +9,7 @@ from . import views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', views.index),
+    path('', RedirectView.as_view(url='/shop/', permanent=False)),
     path('shop/', include('shop.urls')),
     path('blog/', include('blog.urls')),
     path('api/', include('api.urls')),
