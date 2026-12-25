@@ -33,3 +33,5 @@ shopnexa_data*.json
 
 # Collected static files
 staticfiles/
+
+.coverage
