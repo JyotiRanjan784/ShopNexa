@@ -18,7 +18,7 @@ Search Results - ShopNexa
                     <div class="col-md-3 mb-4">
                         <div class="card h-100">
                             <img
-                                src="/media/{{ product.image }}"
+                                src="{% static product.image.name %}"
                                 class="card-img-top"
                                 style="height: 220px; object-fit: contain;"
                                 alt="{{ product.product_name }}"
